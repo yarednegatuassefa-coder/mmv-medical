@@ -1,0 +1,80 @@
+name: Trusted review policy and diff hygiene
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: trusted-review-policy-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  trusted-policy:
+    name: Resolve review policy from trusted base commit
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Resolve base policy (never trust the PR's edited policy)
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            async function readPolicy(ref) {
+              try {
+                const { data } = await github.rest.repos.getContent({ owner, repo, path: 'REVIEW.md', ref });
+                if (Array.isArray(data) || !data.content) return null;
+                return Buffer.from(data.content, data.encoding).toString('utf8');
+              } catch (error) {
+                if (error.status === 404) return null;
+                throw error;
+              }
+            }
+            const baseSha = pr.base.sha;
+            const trustedPolicy = await readPolicy(baseSha);
+            if (trustedPolicy) {
+              core.info(`Using REVIEW.md from trusted base commit ${baseSha}`);
+              core.setOutput('policy_source', baseSha);
+            } else {
+              const bootstrapPolicy = await readPolicy(pr.head.sha);
+              if (!bootstrapPolicy) core.setFailed('No REVIEW.md exists on the base or PR head. Add a review policy before relying on agent review.');
+              else core.warning(`Bootstrap PR: no base REVIEW.md exists yet. Candidate policy at ${pr.head.sha} is not an established trusted policy; require explicit human review.`);
+            }
+            const files = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: pr.number, per_page: 100 });
+            if (files.some(file => file.filename === 'REVIEW.md')) {
+              core.warning('This PR changes REVIEW.md. The base-branch policy above remains authoritative for this PR; the policy change needs explicit human scrutiny.');
+            }
+            core.notice('This gate resolves policy provenance only. It does not perform an AI code review or certify application behavior.');
+      - name: Record trusted policy semantics
+        run: |
+          echo "Review policy must be read from the pull request base commit, never from the candidate diff." >> "$GITHUB_STEP_SUMMARY"
+          echo "This workflow does not approve, merge, deploy, or certify product behavior." >> "$GITHUB_STEP_SUMMARY"
+  diff-hygiene:
+    name: Diff whitespace and conflict-marker check
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check diff hygiene
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          git diff --check "$BASE_SHA...$HEAD_SHA"
+          if git diff --unified=0 "$BASE_SHA...$HEAD_SHA" | grep -E '^\+(<<<<<<< |=======|>>>>>>> )'; then
+            echo 'Conflict markers found in added lines.' >&2
+            exit 1
+          fi
+          echo 'Diff hygiene passed. This is not a functional test.' >> "$GITHUB_STEP_SUMMARY"
