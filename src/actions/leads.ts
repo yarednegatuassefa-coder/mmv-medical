@@ -52,10 +52,13 @@ async function syncToHubSpot(data: {
 export async function capturePublicLead(
   data: LeadFormData & { website?: string; _ts?: number }
 ) {
-  if (data.website && data.website.length > 0) {
+  if (!data || typeof data !== 'object') {
     return { success: false, error: 'Invalid submission' }
   }
-  if (data._ts && Date.now() - data._ts < 3000) {
+  if (typeof data.website === 'string' && data.website.length > 0) {
+    return { success: false, error: 'Invalid submission' }
+  }
+  if (typeof data._ts === 'number' && Number.isFinite(data._ts) && Date.now() - data._ts < 3000) {
     return { success: false, error: 'Please try again' }
   }
 
@@ -65,8 +68,6 @@ export async function capturePublicLead(
   }
 
   const supabase = await createServiceClient() as any
-
-  // Enforce server-side limits using database counts; do not trust the client timestamp.
   const hourAgo = new Date(Date.now() - 60 * 60_000).toISOString()
   const tenMinAgo = new Date(Date.now() - 10 * 60_000).toISOString()
   const [perPhone, overall] = await Promise.all([
@@ -75,9 +76,8 @@ export async function capturePublicLead(
     supabase.from('leads').select('id', { count: 'exact', head: true })
       .eq('source', 'website').gte('created_at', tenMinAgo),
   ])
-
   if (perPhone.error || overall.error) {
-    console.error('[capturePublicLead] Rate-limit query failed:', perPhone.error?.message || overall.error?.message)
+    console.error('[capturePublicLead:rate-limit]', perPhone.error?.message || overall.error?.message)
     return { success: false, error: 'Lead capture is temporarily unavailable' }
   }
   if ((perPhone.count ?? 0) >= 3 || (overall.count ?? 0) >= 50) {
@@ -91,49 +91,57 @@ export async function capturePublicLead(
     supabase.from('leads').select('id').eq('whatsapp', parsed.data.whatsapp)
       .gte('created_at', sinceYesterday).is('deleted_at', null).limit(1).maybeSingle(),
   ])
-
   if (emailMatch.error || whatsappMatch.error) {
-    console.error('[capturePublicLead] Duplicate check failed:', emailMatch.error?.message || whatsappMatch.error?.message)
-    return { success: false, error: 'Lead capture is temporarily unavailable' }
+    console.error('[capturePublicLead:duplicate-check]', emailMatch.error?.message || whatsappMatch.error?.message)
+    return { success: false, error: 'We could not verify your request. Please try again.' }
   }
   if (emailMatch.data || whatsappMatch.data) return { success: true, duplicate: true }
 
-  const { data: lead, error } = await supabase
-    .from('leads')
-    .insert({
-      full_name: parsed.data.full_name,
-      email: parsed.data.email,
-      whatsapp: parsed.data.whatsapp,
-      country: parsed.data.country,
-      treatment: parsed.data.treatment_interest,
-      treatment_interest: parsed.data.treatment_interest,
-      budget_range: parsed.data.budget_range ?? null,
-      preferred_travel_month: parsed.data.preferred_travel_month ?? null,
-      notes: parsed.data.notes ?? null,
-      source: 'website',
-      stage: 'new',
-    })
-    .select('id')
-    .single()
+  const { data: lead, error } = await supabase.from('leads').insert({
+    full_name: parsed.data.full_name,
+    email: parsed.data.email,
+    whatsapp: parsed.data.whatsapp,
+    country: parsed.data.country,
+    treatment: parsed.data.treatment_interest,
+    treatment_interest: parsed.data.treatment_interest,
+    budget_range: parsed.data.budget_range ?? null,
+    preferred_travel_month: parsed.data.preferred_travel_month ?? null,
+    source: 'website',
+    stage: 'new',
+  }).select('id').single()
 
   if (error || !lead) {
-    console.error('[capturePublicLead]', error?.message ?? 'Lead insert returned no row')
-    return { success: false, error: 'Failed to save — please contact us on WhatsApp' }
+    console.error('[capturePublicLead:insert]', error?.message ?? 'No lead returned')
+    return { success: false, error: 'We could not save your enquiry. Please try again or contact us directly.' }
   }
 
-  await supabase.from('lead_activities').insert({
-    lead_id: (lead as Pick<Lead, 'id'>).id,
-    type: 'lead_created',
-    title: 'Lead captured from MMV website',
+  const consentAt = new Date().toISOString()
+  const { error: activityError } = await supabase.from('lead_activities').insert({
+    lead_id: lead.id,
+    type: 'consent_recorded',
+    title: 'Website enquiry consent recorded',
     metadata: {
       source: 'website',
-      country: parsed.data.country,
-      treatment: parsed.data.treatment_interest,
+      contact_consent: true,
+      crm_consent: parsed.data.crm_consent,
+      privacy_notice_version: '2026-11-28',
+      consent_recorded_at: consentAt,
     },
   })
+  if (activityError) {
+    console.error('[capturePublicLead:consent-audit]', activityError.message)
+    return { success: false, error: 'Your enquiry could not be fully recorded. Please contact MMV directly before resubmitting.' }
+  }
 
-  await syncToHubSpot(parsed.data)
-  return { success: true, leadId: (lead as Pick<Lead, 'id'>).id }
+  if (parsed.data.crm_consent && process.env.MMV_ENABLE_HUBSPOT_SYNC === 'true') {
+    try {
+      await syncToHubSpot(parsed.data)
+    } catch (syncError) {
+      console.error('[capturePublicLead:hubspot]', syncError instanceof Error ? syncError.message : 'Unknown sync error')
+    }
+  }
+
+  return { success: true, leadId: lead.id }
 }
 
 // ── UPDATE STAGE ─────────────────────────────────────────────
