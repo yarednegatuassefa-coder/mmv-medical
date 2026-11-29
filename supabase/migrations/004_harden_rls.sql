@@ -6,8 +6,8 @@ BEGIN;
 ALTER TABLE public.profiles
   ADD COLUMN IF NOT EXISTS approved boolean NOT NULL DEFAULT false;
 
--- Existing accounts are approved only after the operator has reviewed them.
-UPDATE public.profiles SET approved = true;
+-- Existing accounts remain unapproved until an operator reviews and explicitly approves each staff profile.
+-- Do not bulk-approve existing accounts during a security migration.
 
 CREATE OR REPLACE FUNCTION public.is_staff()
 RETURNS boolean
