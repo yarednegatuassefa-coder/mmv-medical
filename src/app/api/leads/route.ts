@@ -76,31 +76,8 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Failed to save lead' }, { status: 500 })
     }
 
-    const hubspotToken = process.env.HUBSPOT_PRIVATE_APP_TOKEN
-    if (hubspotToken) {
-      try {
-        const [firstname, ...rest] = name.split(' ')
-        await fetch('https://api.hubapi.com/crm/v3/objects/contacts', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${hubspotToken}`,
-          },
-          body: JSON.stringify({
-            properties: {
-              firstname,
-              lastname: rest.join(' '),
-              phone,
-              hs_lead_status: 'NEW',
-              message: `WhatsApp button click — language: ${language}`,
-            },
-          }),
-          signal: AbortSignal.timeout(5000),
-        })
-      } catch (e) {
-        console.error('HubSpot sync error:', e instanceof Error ? e.message : 'unknown')
-      }
-    }
+    // This legacy quick-contact endpoint has no auditable CRM opt-in.
+    // Keep the lead in the MMV database; CRM transfer is handled only by the consent-first form action.
 
     return NextResponse.json({ ok: true }, { status: 201 })
   } catch (e) {
