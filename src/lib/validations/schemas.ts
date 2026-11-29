@@ -40,7 +40,7 @@ export const leadUpdateSchema = z.object({
 export const manualLeadSchema = z.object({
   full_name: z.string().min(2).max(100),
   email: z.string().email(),
-  whatsapp: z.string().min(7).max(20).regex(/^\\+?[0-9\\s\\-()]+$/),
+  whatsapp: z.string().min(7).max(20).regex(/^\+?[0-9\s()-]+$/),
   country: z.enum(['UK', 'Ireland', 'Netherlands', 'Belgium', 'Romania', 'Other']),
   treatment_interest: z.enum(['understand_process','provider_information','travel_planning','coordination_support','not_sure']),
   response_consent: z.literal(true),
