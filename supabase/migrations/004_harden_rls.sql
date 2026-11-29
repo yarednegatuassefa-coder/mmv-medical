@@ -99,7 +99,8 @@ DROP POLICY IF EXISTS activities_insert ON public.lead_activities;
 CREATE POLICY activities_select ON public.lead_activities
   FOR SELECT TO authenticated USING (public.is_staff());
 CREATE POLICY activities_insert ON public.lead_activities
-  FOR INSERT TO authenticated WITH CHECK (public.is_staff());
+  FOR INSERT TO authenticated
+  WITH CHECK (public.is_staff() AND (created_by IS NULL OR created_by = auth.uid()));
 
 -- Notes. The old notes_delete policy was also FOR UPDATE, so remove it.
 DROP POLICY IF EXISTS notes_select ON public.lead_notes;
