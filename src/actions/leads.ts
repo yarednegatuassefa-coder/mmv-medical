@@ -149,21 +149,26 @@ export async function updateLeadStage(leadId: string, newStage: string, _oldStag
   const staff = await getStaffUser()
   if (!staff) return { success: false, error: 'Unauthorized' }
 
+  const parsed = leadUpdateSchema.safeParse({ id: leadId, stage: newStage })
+  if (!parsed.success || !parsed.data.stage) return { success: false, error: 'Invalid lead stage' }
+  const validatedLeadId = parsed.data.id
+  const validatedStage = parsed.data.stage
+
   const supabase = await createServiceClient() as any
   const { data: currentLead, error: readError } = await supabase
-    .from('leads').select('stage').eq('id', leadId).maybeSingle()
+    .from('leads').select('stage').eq('id', validatedLeadId).maybeSingle()
   if (readError) return { success: false, error: readError.message }
   if (!currentLead) return { success: false, error: 'Lead not found' }
 
   const actualOldStage = currentLead.stage
-  const { error } = await supabase.from('leads').update({ stage: newStage }).eq('id', leadId)
+  const { error } = await supabase.from('leads').update({ stage: validatedStage }).eq('id', validatedLeadId)
   if (error) return { success: false, error: error.message }
 
   await supabase.from('lead_activities').insert({
-    lead_id: leadId,
+    lead_id: validatedLeadId,
     type: 'stage_changed',
-    title: `Stage: ${actualOldStage} → ${newStage}`,
-    metadata: { from: actualOldStage, to: newStage },
+    title: `Stage: ${actualOldStage} → ${validatedStage}`,
+    metadata: { from: actualOldStage, to: validatedStage },
     created_by: staff.user.id,
   })
 
