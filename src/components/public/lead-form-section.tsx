@@ -21,7 +21,7 @@ export function LeadFormSection() {
       full_name: fd.get('full_name') as string,
       email: fd.get('email') as string,
       whatsapp: fd.get('whatsapp') as string,
-      country: fd.get('country') as string,
+      country: fd.get('country') as (typeof COUNTRIES)[number]['value'],
       treatment_interest: fd.get('treatment_interest') as string,
       budget_range: fd.get('budget_range') as string || undefined,
       preferred_travel_month: fd.get('preferred_travel_month') as string || undefined,
@@ -91,7 +91,6 @@ export function LeadFormSection() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <input type="text" name="website" className="hidden" tabIndex={-1} autoComplete="off" />
-
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label htmlFor="mmv-full-name" className="block text-xs font-mono tracking-wider uppercase text-navy/50 mb-1">Full Name *</label>
@@ -105,17 +104,14 @@ export function LeadFormSection() {
               </select>
             </div>
           </div>
-
           <div>
             <label htmlFor="mmv-email" className="block text-xs font-mono tracking-wider uppercase text-navy/50 mb-1">Email *</label>
             <input id="mmv-email" name="email" type="email" required autoComplete="email" maxLength={254} className="w-full border border-cream-dark rounded px-3 py-2 text-sm text-navy outline-none focus:border-teal" placeholder="your@email.com" />
           </div>
-
           <div>
             <label htmlFor="mmv-whatsapp" className="block text-xs font-mono tracking-wider uppercase text-navy/50 mb-1">WhatsApp *</label>
-            <input id="mmv-whatsapp" name="whatsapp" type="tel" required autoComplete="tel" minLength={7} maxLength={20} pattern="\+?[0-9\s()-]+" className="w-full border border-cream-dark rounded px-3 py-2 text-sm text-navy outline-none focus:border-teal" placeholder="+44 7700 000000" />
+            <input id="mmv-whatsapp" name="whatsapp" type="tel" required autoComplete="tel" minLength={7} maxLength={20} pattern="\\+?[0-9\\s()-]+" className="w-full border border-cream-dark rounded px-3 py-2 text-sm text-navy outline-none focus:border-teal" placeholder="+44 7700 000000" />
           </div>
-
           <div>
             <label htmlFor="mmv-treatment" className="block text-xs font-mono tracking-wider uppercase text-navy/50 mb-1">Treatment Interest *</label>
             <select id="mmv-treatment" name="treatment_interest" required defaultValue="" className="w-full border border-cream-dark rounded px-3 py-2 text-sm text-navy outline-none focus:border-teal bg-white">
@@ -123,7 +119,6 @@ export function LeadFormSection() {
               {TREATMENTS.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}
             </select>
           </div>
-
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label htmlFor="mmv-budget" className="block text-xs font-mono tracking-wider uppercase text-navy/50 mb-1">Budget Range (optional)</label>
@@ -140,7 +135,6 @@ export function LeadFormSection() {
               </select>
             </div>
           </div>
-
           <fieldset className="space-y-3 border-t border-cream-dark pt-4">
             <legend className="sr-only">Privacy and data choices</legend>
             <label className="flex items-start gap-3 text-xs leading-5 text-navy/65">
@@ -152,15 +146,12 @@ export function LeadFormSection() {
               <span>Optional: I agree that my contact and enquiry details may also be transferred to MMV's HubSpot workspace for enquiry management. This choice is separate and does not affect my request.</span>
             </label>
           </fieldset>
-
           {state === 'error' && (
             <p role="alert" aria-live="assertive" className="text-red-500 text-xs bg-red-50 border border-red-200 px-3 py-2 rounded">{errorMsg}</p>
           )}
-
           <button type="submit" disabled={state === 'loading'} className="w-full bg-navy text-gold font-semibold text-sm tracking-wide uppercase py-3 rounded-sm hover:bg-navy-mid transition-colors disabled:opacity-50">
             {state === 'loading' ? 'Sending...' : 'Send Enquiry →'}
           </button>
-
           <p className="text-navy/45 text-xs text-center leading-relaxed">
             Do not submit medical records, diagnoses, X-rays, passport details or other sensitive information through this form.
           </p>
