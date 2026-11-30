@@ -88,7 +88,7 @@ export async function capturePublicLead(
       treatment_interest:     parsed.data.treatment_interest,
       budget_range:           parsed.data.budget_range ?? null,
       preferred_travel_month: parsed.data.preferred_travel_month ?? null,
-      notes:                  parsed.data.notes ?? null,
+      // Public enquiries deliberately do not accept free-text notes.
       source:                 'website',
       stage:                  'new',
     })
@@ -111,8 +111,14 @@ export async function capturePublicLead(
     },
   })
 
-  // Sync to HubSpot (non-blocking)
-  await syncToHubSpot(parsed.data)
+  // CRM transfer requires separate affirmative consent and an owner-enabled feature flag.
+  if (parsed.data.crm_consent && process.env.MMV_ENABLE_HUBSPOT_SYNC === 'true') {
+    try {
+      await syncToHubSpot(parsed.data)
+    } catch (syncError) {
+      console.error('[capturePublicLead:hubspot]', syncError instanceof Error ? syncError.message : 'Unknown sync error')
+    }
+  }
 
   return { success: true, leadId: (lead as Pick<Lead,'id'>).id }
 }
