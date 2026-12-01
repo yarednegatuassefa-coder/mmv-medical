@@ -1,0 +1,18 @@
+{
+  "brand": "MMV Medical",
+  "domain": "mmv-medical.vercel.app",
+  "description": "MMV Medical is an international healthcare and medical-tourism information and patient-coordination project.",
+  "buyers": "people researching healthcare and medical-tourism options, families, and approved healthcare partners",
+  "market": "Ethiopia",
+  "audiences": [
+    {
+      "title": "Healthcare information seekers",
+      "blurb": "People seeking clear, reviewed information about services, locations, coordination, and next steps."
+    },
+    {
+      "title": "Healthcare partners",
+      "blurb": "Approved partners evaluating a transparent patient-coordination and information platform."
+    }
+  ],
+  "competitors": {}
+}
