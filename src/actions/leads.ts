@@ -84,9 +84,17 @@ export async function capturePublicLead(
   })
 
   if (activityError) {
-    // Do not leak submitted values into logs. The lead remains available in the CRM.
+    // Consent evidence is required for a successful capture. Compensate for the
+    // preceding lead insert so a retry cannot silently succeed as a duplicate.
     console.error('[capturePublicLead] Lead activity audit insert failed:', activityError.code ?? 'unknown')
-    return { success: false, error: 'Your enquiry could not be fully recorded. Please contact MMV directly before resubmitting.' }
+    const { error: rollbackError } = await supabase
+      .from('leads')
+      .delete()
+      .eq('id', (lead as Pick<Lead, 'id'>).id)
+    if (rollbackError) {
+      console.error('[capturePublicLead] Lead rollback failed:', rollbackError.code ?? 'unknown')
+    }
+    return { success: false, error: 'Your enquiry could not be fully recorded. Please try again later or contact MMV directly.' }
   }
 
   // External CRM sync is intentionally disabled. It requires a documented processor
