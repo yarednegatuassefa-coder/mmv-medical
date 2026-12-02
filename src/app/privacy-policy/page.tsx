@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const sections = [
   {
     title: 'Information you provide',
-    body: `The public enquiry form may ask for your name, email address, WhatsApp number, country, treatment area of interest, budget range, preferred travel month and optional notes. Submit only information needed for an initial response. If you contact us by email or WhatsApp, we receive the information you choose to send through those services.`,
+    body: `The current public enquiry form asks for your name, email address, WhatsApp number, country and one non-clinical coordination topic (such as understanding the coordination process or practical travel planning). It does not ask for a treatment area, budget, travel month, free-text message or medical information. Submit only information needed for an initial response. If you contact us by email or WhatsApp, we receive the information you choose to send through those services.`,
   },
   {
     title: 'Please do not send sensitive documents',
