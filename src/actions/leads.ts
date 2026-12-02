@@ -1,7 +1,7 @@
 'use server'
 
 import { createServiceClient } from '@/lib/supabase/server'
-import { leadFormSchema, leadUpdateSchema, noteSchema } from '@/lib/validations/schemas'
+import { leadFormSchema, leadUpdateSchema, manualLeadSchema, noteSchema } from '@/lib/validations/schemas'
 import type { LeadFormData } from '@/lib/validations/schemas'
 import type { Lead, Profile } from '@/types/database'
 
@@ -102,6 +102,69 @@ export async function capturePublicLead(
   return { success: true, leadId: (lead as Pick<Lead, 'id'>).id }
 }
 
+
+// ── INTERNAL MANUAL LEAD CREATION ────────────────────────────
+export async function createManualLead(input: unknown) {
+  const parsed = manualLeadSchema.safeParse(input)
+  if (!parsed.success) {
+    return { success: false, error: parsed.error.errors[0]?.message ?? 'Invalid lead data' }
+  }
+
+  const supabase = await createServiceClient() as any
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return { success: false, error: 'Unauthorized' }
+
+  const { data: profileData } = await supabase
+    .from('profiles')
+    .select('role')
+    .eq('id', user.id)
+    .single()
+  const profile = profileData as Pick<Profile, 'role'> | null
+  if (!profile || !['admin', 'manager'].includes(profile.role)) {
+    return { success: false, error: 'You do not have permission to create leads' }
+  }
+
+  const { data: lead, error } = await supabase
+    .from('leads')
+    .insert({
+      full_name: parsed.data.full_name,
+      email: parsed.data.email,
+      whatsapp: parsed.data.whatsapp,
+      country: parsed.data.country,
+      treatment_interest: parsed.data.treatment_interest,
+      budget_range: parsed.data.budget_range ?? null,
+      preferred_travel_month: parsed.data.preferred_travel_month ?? null,
+      notes: parsed.data.notes ?? null,
+      stage: 'new',
+      source: 'manual',
+      created_by: user.id,
+    })
+    .select('id')
+    .single()
+
+  if (error || !lead) {
+    console.error('[createManualLead] Insert failed:', error?.code ?? 'unknown')
+    return { success: false, error: 'Failed to create lead' }
+  }
+
+  const { error: activityError } = await supabase.from('lead_activities').insert({
+    lead_id: lead.id,
+    type: 'lead_created',
+    title: 'Lead created manually',
+    metadata: { source: 'manual' },
+    created_by: user.id,
+  })
+  if (activityError) {
+    console.error('[createManualLead] Activity insert failed:', activityError.code ?? 'unknown')
+    const { error: rollbackError } = await supabase.from('leads').delete().eq('id', lead.id)
+    if (rollbackError) {
+      console.error('[createManualLead] Rollback failed:', rollbackError.code ?? 'unknown')
+    }
+    return { success: false, error: 'Could not complete the lead audit record. Please try again.' }
+  }
+
+  return { success: true, leadId: lead.id }
+}
 
 // ── UPDATE STAGE ─────────────────────────────────────────────
 export async function updateLeadStage(leadId: string, newStage: string, oldStage: string) {
