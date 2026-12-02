@@ -60,6 +60,14 @@ export async function POST(req: Request) {
     })
     if (activityError) {
       console.error('[whatsapp lead] Audit insert failed:', activityError.code ?? 'unknown')
+      const { error: rollbackError } = await supabase
+        .from('leads')
+        .delete()
+        .eq('id', lead.id)
+      if (rollbackError) {
+        console.error('[whatsapp lead] Lead rollback failed:', rollbackError.code ?? 'unknown')
+      }
+      return NextResponse.json({ error: 'Could not securely record consent. Please try again later.' }, { status: 500 })
     }
 
     // No third-party CRM sync. WhatsApp itself is opened by the user; no automated
