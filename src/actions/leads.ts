@@ -1,53 +1,11 @@
 'use server'
 
 import { createServiceClient } from '@/lib/supabase/server'
-import { leadFormSchema, leadUpdateSchema, noteSchema } from '@/lib/validations/schemas'
+import { leadFormSchema, leadUpdateSchema, manualLeadSchema, noteSchema } from '@/lib/validations/schemas'
 import type { LeadFormData } from '@/lib/validations/schemas'
 import type { Lead, Profile } from '@/types/database'
 
-// ── HUBSPOT SYNC ─────────────────────────────────────────────
-// Disabled by default. Enable only after the processor/privacy review and explicit form consent.
-async function syncToHubSpot(data: {
-  full_name: string
-  email: string
-  whatsapp: string
-  country: string
-  treatment_interest: string
-  budget_range?: string | null
-  preferred_travel_month?: string | null
-}) {
-  const token = process.env.HUBSPOT_PRIVATE_APP_TOKEN
-  if (!token) throw new Error('HubSpot sync is enabled but HUBSPOT_PRIVATE_APP_TOKEN is missing')
-
-  const [firstname, ...rest] = data.full_name.trim().split(' ')
-  const lastname = rest.join(' ') || ''
-  const response = await fetch('https://api.hubapi.com/crm/v3/objects/contacts', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`,
-    },
-    body: JSON.stringify({
-      properties: {
-        firstname,
-        lastname,
-        email: data.email,
-        phone: data.whatsapp,
-        country: data.country,
-        hs_lead_status: 'NEW',
-        message: [
-          `Treatment: ${data.treatment_interest}`,
-          data.budget_range ? `Budget: ${data.budget_range}` : null,
-          data.preferred_travel_month ? `Travel: ${data.preferred_travel_month}` : null,
-        ].filter(Boolean).join(' | '),
-      },
-    }),
-  })
-
-  if (!response.ok) {
-    throw new Error(`HubSpot sync failed with HTTP ${response.status}`)
-  }
-}
+const PRIVACY_NOTICE_VERSION = '2026-11-28'
 
 // ── PUBLIC LEAD CAPTURE ──────────────────────────────────────
 export async function capturePublicLead(
@@ -67,20 +25,19 @@ export async function capturePublicLead(
 
   const supabase = await createServiceClient() as any
 
-  const { data: existing, error: duplicateCheckError } = await supabase
-    .from('leads')
-    .select('id')
-    .or(`email.eq.${parsed.data.email},whatsapp.eq.${parsed.data.whatsapp}`)
-    .gte('created_at', new Date(Date.now() - 86400000).toISOString())
-    .is('deleted_at', null)
-    .limit(1)
-    .maybeSingle()
+  const since = new Date(Date.now() - 86400000).toISOString()
+  const [emailMatch, phoneMatch] = await Promise.all([
+    supabase.from('leads').select('id').eq('email', parsed.data.email)
+      .gte('created_at', since).is('deleted_at', null).limit(1).maybeSingle(),
+    supabase.from('leads').select('id').eq('whatsapp', parsed.data.whatsapp)
+      .gte('created_at', since).is('deleted_at', null).limit(1).maybeSingle(),
+  ])
 
-  if (duplicateCheckError) {
-    console.error('[capturePublicLead:duplicate-check]', duplicateCheckError.message)
+  if (emailMatch.error || phoneMatch.error) {
+    console.error('[capturePublicLead:duplicate-check]', emailMatch.error?.code ?? phoneMatch.error?.code ?? 'unknown')
     return { success: false, error: 'We could not verify your request. Please try again.' }
   }
-  if (existing) return { success: true, duplicate: true }
+  if (emailMatch.data || phoneMatch.data) return { success: true, duplicate: true }
 
   const { data: lead, error } = await supabase
     .from('leads')
@@ -89,51 +46,124 @@ export async function capturePublicLead(
       email: parsed.data.email,
       whatsapp: parsed.data.whatsapp,
       country: parsed.data.country,
-      treatment: parsed.data.treatment_interest,
+      // This field is retained for compatibility with the existing CRM schema,
+      // but now contains only a non-clinical coordination topic.
+      treatment: null,
       treatment_interest: parsed.data.treatment_interest,
-      budget_range: parsed.data.budget_range ?? null,
-      preferred_travel_month: parsed.data.preferred_travel_month ?? null,
-      // Free-text notes are deliberately not collected on the public form.
+      budget_range: null,
+      preferred_travel_month: null,
+      notes: null,
       source: 'website',
       stage: 'new',
+      assigned_to: null,
     })
     .select('id')
     .single()
 
   if (error || !lead) {
-    console.error('[capturePublicLead:insert]', error?.message ?? 'No lead returned')
-    return { success: false, error: 'We could not save your enquiry. Please try again or contact us directly.' }
+    console.error('[capturePublicLead] Lead insert failed:', error?.code ?? 'unknown')
+    return { success: false, error: 'Failed to save — please contact us by email' }
   }
 
-  const consentAt = new Date().toISOString()
+  const followUpDueAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
   const { error: activityError } = await supabase.from('lead_activities').insert({
     lead_id: (lead as Pick<Lead, 'id'>).id,
     type: 'consent_recorded',
-    title: 'Website enquiry consent recorded',
+    title: 'Website enquiry and consent recorded',
     metadata: {
       source: 'website',
-      contact_consent: true,
-      crm_consent: parsed.data.crm_consent,
-      privacy_notice_version: '2026-11-28',
-      consent_recorded_at: consentAt,
+      coordination_topic: parsed.data.treatment_interest,
+      response_consent: true,
+      marketing_consent: parsed.data.marketing_consent,
+      privacy_notice_version: PRIVACY_NOTICE_VERSION,
+      consent_recorded_at: new Date().toISOString(),
+      assignment_status: 'unassigned_manual_queue',
+      follow_up_status: 'awaiting_human_review',
+      follow_up_due_at: followUpDueAt,
     },
   })
 
   if (activityError) {
-    console.error('[capturePublicLead:consent-audit]', activityError.message)
-    return { success: false, error: 'Your enquiry could not be fully recorded. Please contact MMV directly before resubmitting.' }
-  }
-
-  // CRM transfer requires both an explicit separate opt-in and an owner-enabled feature flag.
-  if (parsed.data.crm_consent && process.env.MMV_ENABLE_HUBSPOT_SYNC === 'true') {
-    try {
-      await syncToHubSpot(parsed.data)
-    } catch (syncError) {
-      console.error('[capturePublicLead:hubspot]', syncError instanceof Error ? syncError.message : 'Unknown sync error')
+    // Consent evidence is required for a successful capture. Compensate for the
+    // preceding lead insert so a retry cannot silently succeed as a duplicate.
+    console.error('[capturePublicLead] Lead activity audit insert failed:', activityError.code ?? 'unknown')
+    const { error: rollbackError } = await supabase
+      .from('leads')
+      .delete()
+      .eq('id', (lead as Pick<Lead, 'id'>).id)
+    if (rollbackError) {
+      console.error('[capturePublicLead] Lead rollback failed:', rollbackError.code ?? 'unknown')
     }
+    return { success: false, error: 'Your enquiry could not be fully recorded. Please try again later or contact MMV directly.' }
   }
 
+  // External CRM sync is intentionally disabled. It requires a documented processor
+  // arrangement, lawful-basis review and an explicit owner-approved data-flow decision.
   return { success: true, leadId: (lead as Pick<Lead, 'id'>).id }
+}
+
+
+// ── INTERNAL MANUAL LEAD CREATION ────────────────────────────
+export async function createManualLead(input: unknown) {
+  const parsed = manualLeadSchema.safeParse(input)
+  if (!parsed.success) {
+    return { success: false, error: parsed.error.errors[0]?.message ?? 'Invalid lead data' }
+  }
+
+  const supabase = await createServiceClient() as any
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return { success: false, error: 'Unauthorized' }
+
+  const { data: profileData } = await supabase
+    .from('profiles')
+    .select('role')
+    .eq('id', user.id)
+    .single()
+  const profile = profileData as Pick<Profile, 'role'> | null
+  if (!profile || !['admin', 'manager'].includes(profile.role)) {
+    return { success: false, error: 'You do not have permission to create leads' }
+  }
+
+  const { data: lead, error } = await supabase
+    .from('leads')
+    .insert({
+      full_name: parsed.data.full_name,
+      email: parsed.data.email,
+      whatsapp: parsed.data.whatsapp,
+      country: parsed.data.country,
+      treatment_interest: parsed.data.treatment_interest,
+      budget_range: parsed.data.budget_range ?? null,
+      preferred_travel_month: parsed.data.preferred_travel_month ?? null,
+      notes: parsed.data.notes ?? null,
+      stage: 'new',
+      source: 'manual',
+      created_by: user.id,
+    })
+    .select('id')
+    .single()
+
+  if (error || !lead) {
+    console.error('[createManualLead] Insert failed:', error?.code ?? 'unknown')
+    return { success: false, error: 'Failed to create lead' }
+  }
+
+  const { error: activityError } = await supabase.from('lead_activities').insert({
+    lead_id: lead.id,
+    type: 'lead_created',
+    title: 'Lead created manually',
+    metadata: { source: 'manual' },
+    created_by: user.id,
+  })
+  if (activityError) {
+    console.error('[createManualLead] Activity insert failed:', activityError.code ?? 'unknown')
+    const { error: rollbackError } = await supabase.from('leads').delete().eq('id', lead.id)
+    if (rollbackError) {
+      console.error('[createManualLead] Rollback failed:', rollbackError.code ?? 'unknown')
+    }
+    return { success: false, error: 'Could not complete the lead audit record. Please try again.' }
+  }
+
+  return { success: true, leadId: lead.id }
 }
 
 // ── UPDATE STAGE ─────────────────────────────────────────────

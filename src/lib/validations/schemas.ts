@@ -7,15 +7,19 @@ export const leadFormSchema = z.object({
     .regex(/^\+?[0-9\s\-()]+$/, 'Invalid phone number'),
   country: z.enum(['UK', 'Ireland', 'Netherlands', 'Belgium', 'Romania', 'Other'],
     { errorMap: () => ({ message: 'Please select your country' }) }),
-  treatment_interest: z.string().min(1, 'Please select a treatment'),
-  budget_range: z.string().optional(),
-  preferred_travel_month: z.string().optional(),
-  // A public enquiry must include affirmative consent to be contacted about this request.
-  contact_consent: z.boolean().refine(value => value, {
-    message: 'Please agree to the enquiry privacy notice before submitting.',
+  // Keep initial intake to non-clinical coordination topics. Do not collect diagnoses,
+  // treatment plans, symptoms, records or other health information in this public form.
+  treatment_interest: z.enum([
+    'understand_process',
+    'provider_information',
+    'travel_planning',
+    'coordination_support',
+    'not_sure',
+  ], { errorMap: () => ({ message: 'Please choose what you need help with' }) }),
+  response_consent: z.literal(true, {
+    errorMap: () => ({ message: 'Please confirm that MMV may use these details to respond to your enquiry' }),
   }),
-  // CRM transfer is a separate, optional choice. It is disabled unless the server feature flag is enabled.
-  crm_consent: z.boolean().default(false),
+  marketing_consent: z.boolean().default(false),
   // Honeypot — must be empty
   website: z.string().max(0, 'Bot detected').optional(),
 })
@@ -34,6 +38,23 @@ export const leadUpdateSchema = z.object({
   follow_up_date: z.string().optional().nullable(),
   notes: z.string().max(2000).optional(),
   assigned_to: z.string().uuid().optional().nullable(),
+})
+
+export const manualLeadSchema = z.object({
+  full_name: z.string().min(2).max(100),
+  email: z.string().email(),
+  whatsapp: z.string().min(7).max(20).regex(/^\+?[0-9\s()-]+$/),
+  country: z.enum(['UK', 'Ireland', 'Netherlands', 'Belgium', 'Romania', 'Other']),
+  treatment_interest: z.enum([
+    'single_implant', 'multiple_implants', 'all_on_4', 'all_on_6',
+    'veneers_single', 'veneers_full', 'crowns_bridges', 'smile_makeover', 'not_sure',
+  ]),
+  budget_range: z.enum(['£1,000 – £3,000', '£3,000 – £6,000', '£6,000 – £12,000', '£12,000+', 'Not sure yet']).optional(),
+  preferred_travel_month: z.enum([
+    'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+    'September', 'October', 'November', 'December', 'Flexible', 'As soon as possible',
+  ]).optional(),
+  notes: z.string().max(2000).optional(),
 })
 
 export const noteSchema = z.object({
