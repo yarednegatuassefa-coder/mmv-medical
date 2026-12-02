@@ -8,6 +8,14 @@ export const COUNTRIES = [
  {value:'Romania',label:'🇷🇴 Romania',currency:'EUR',symbol:'€'},
  {value:'Other',label:'🌍 Other',currency:'EUR',symbol:'€'},
 ] as const
+export const ENQUIRY_TOPICS = [
+ {value:'understand_process',label:'Understand the coordination process'},
+ {value:'provider_information',label:'Learn how to evaluate provider information'},
+ {value:'travel_planning',label:'Understand practical travel planning'},
+ {value:'coordination_support',label:'Ask about non-clinical coordination support'},
+ {value:'not_sure',label:'I am not sure yet'},
+] as const
+
 export const TREATMENTS = [
  {value:'single_implant',label:'Single Dental Implant'},
  {value:'multiple_implants',label:'Multiple Implants (4+)'},
