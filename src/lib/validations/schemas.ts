@@ -45,8 +45,16 @@ export const manualLeadSchema = z.object({
   email: z.string().email(),
   whatsapp: z.string().min(7).max(20).regex(/^\+?[0-9\s()-]+$/),
   country: z.enum(['UK', 'Ireland', 'Netherlands', 'Belgium', 'Romania', 'Other']),
-  treatment_interest: z.enum(['understand_process','provider_information','travel_planning','coordination_support','not_sure']),
-  response_consent: z.literal(true),
+  treatment_interest: z.enum([
+    'single_implant', 'multiple_implants', 'all_on_4', 'all_on_6',
+    'veneers_single', 'veneers_full', 'crowns_bridges', 'smile_makeover', 'not_sure',
+  ]),
+  budget_range: z.enum(['£1,000 – £3,000', '£3,000 – £6,000', '£6,000 – £12,000', '£12,000+', 'Not sure yet']).optional(),
+  preferred_travel_month: z.enum([
+    'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+    'September', 'October', 'November', 'December', 'Flexible', 'As soon as possible',
+  ]).optional(),
+  notes: z.string().max(2000).optional(),
 })
 
 export const noteSchema = z.object({
