@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { capturePublicLead } from '@/actions/leads'
+import { createManualLead } from '@/actions/leads'
 import { COUNTRIES, TREATMENTS, STAGES, BUDGET_RANGES, TRAVEL_MONTHS } from '@/lib/constants'
 import { ArrowLeft } from 'lucide-react'
 
@@ -19,7 +19,7 @@ export default function NewLeadPage() {
     setSaving(true)
     setError('')
     const fd = new FormData(e.currentTarget)
-    const result = await capturePublicLead({
+    const result = await createManualLead({
       full_name:              fd.get('full_name') as string,
       email:                  fd.get('email') as string,
       whatsapp:               fd.get('whatsapp') as string,
