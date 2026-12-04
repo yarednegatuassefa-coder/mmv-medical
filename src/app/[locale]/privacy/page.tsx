@@ -28,13 +28,13 @@ export default function LocalizedPrivacyPage({params}:{params:{locale:string}}){
  if(!['en','fr','ar'].includes(params.locale)) notFound()
  const locale=params.locale as Locale
  const t=notices[locale]
- return <main lang={locale} dir={locale==='ar'?'rtl':'ltr'} className="min-h-screen bg-[#f7f5f0] px-5 py-12 text-[#12243a]">
+ return <main lang={locale} dir={locale==='ar'?'rtl':'ltr'} className="localized-public min-h-screen bg-[#f7f5f0] px-5 py-12 text-[#12243a]">
   <div className="mx-auto max-w-3xl">
    <Link href={'/'+locale} className="text-sm font-semibold text-[#a47d37]">MMV Medical</Link>
    <h1 className="mt-8 font-display text-4xl font-semibold">{t.title}</h1>
    <p className="mt-4 text-sm leading-7 text-[#536170]">{t.intro}</p>
    <div className="mt-8 space-y-7">{t.sections.map(([heading,body])=><section key={heading} className="border-t border-[#c8a66a] pt-5"><h2 className="font-display text-2xl font-semibold">{heading}</h2><p className="mt-3 text-sm leading-7 text-[#536170]">{body}</p></section>)}</div>
-   <p className="mt-8 rounded bg-white p-4 text-xs leading-6 text-[#687582]">{t.note}</p>
+   <p className="mt-8 border-t border-[#c8a66a] pt-5 text-xs leading-6 text-[#687582]">{t.note}</p>
    <Link href="/privacy-policy" className="mt-6 inline-flex text-sm font-semibold text-[#a47d37] underline">{t.full}</Link>
   </div>
  </main>

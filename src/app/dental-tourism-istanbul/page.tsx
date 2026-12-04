@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, CheckCircle2, CircleHelp, ShieldCheck } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 import { PublicFooter } from '@/components/layout/public-footer'
 import { PublicNav } from '@/components/layout/public-nav'
@@ -83,16 +83,16 @@ export default function DentalTourismIstanbulPage() {
               <p className="section-copy">Before making travel arrangements, ask the provider to explain the details that matter to your own situation.</p>
             </div>
             <div className="grid gap-4 md:grid-cols-2">
-              {questions.map((question, index) => <article key={question} className="principle-card"><div className="principle-card__top"><span>0{index + 1}</span><CircleHelp size={21} /></div><p className="mt-5 text-base leading-8 text-[#34495c]">{question}</p></article>)}
+              {questions.map((question) => <article key={question} className="principle-card"><p className="text-base leading-8 text-[#34495c]">{question}</p></article>)}
             </div>
           </div>
         </section>
 
         <section className="site-section site-section--soft">
           <div className="site-shell grid gap-8 md:grid-cols-3">
-            <article className="principle-card"><div className="principle-card__top"><span>CLINICAL</span><ShieldCheck size={21} /></div><h3>Clinical decisions stay clinical.</h3><p>Ask the treating provider to explain suitability, alternatives, risks, limitations and follow-up.</p></article>
-            <article className="principle-card"><div className="principle-card__top"><span>PRACTICAL</span><CheckCircle2 size={21} /></div><h3>Review the whole journey.</h3><p>Consider visits, travel, accommodation, recovery time, written costs and what happens if plans change.</p></article>
-            <article className="principle-card"><div className="principle-card__top"><span>CHOICE</span><CircleHelp size={21} /></div><h3>Keep the decision yours.</h3><p>There should be time to ask questions, seek another opinion, pause or decide not to proceed.</p></article>
+            <article className="principle-card"><h3>Clinical decisions stay clinical.</h3><p>Ask the treating provider to explain suitability, alternatives, risks, limitations and follow-up.</p></article>
+            <article className="principle-card"><h3>Review the whole journey.</h3><p>Consider visits, travel, accommodation, recovery time, written costs and what happens if plans change.</p></article>
+            <article className="principle-card"><h3>Keep the decision yours.</h3><p>There should be time to ask questions, seek another opinion, pause or decide not to proceed.</p></article>
           </div>
         </section>
 

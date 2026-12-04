@@ -53,7 +53,7 @@ export default function LocalizedJourneyPage({params}:{params:{locale:string}}) 
   const locale=params.locale as Locale
   const t=content[locale]
   const rtl=locale==='ar'
-  return <main dir={rtl?'rtl':'ltr'} className="min-h-screen bg-[#f7f5f0] text-[#12243a]">
+  return <main dir={rtl?'rtl':'ltr'} className="localized-public min-h-screen bg-[#f7f5f0] text-[#12243a]">
     <header className="border-b border-[#12243a]/10 bg-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
         <Link href="/" className="font-display text-2xl font-semibold tracking-tight">MMV <span className="text-[#a47d37]">Medical</span></Link>
@@ -61,7 +61,6 @@ export default function LocalizedJourneyPage({params}:{params:{locale:string}}) 
       </div>
     </header>
     <section className="mx-auto max-w-6xl px-5 pb-16 pt-16 sm:pt-24">
-      <p className="text-xs font-semibold uppercase tracking-[.18em] text-[#a47d37]">{t.eyebrow}</p>
       <h1 className="mt-5 max-w-4xl font-display text-5xl font-medium leading-tight sm:text-6xl">{t.title}</h1>
       <p className="mt-6 max-w-3xl text-base leading-8 text-[#536170]">{t.intro}</p>
       <a href="#enquiry" className="mt-8 inline-flex bg-[#12243a] px-6 py-4 text-sm font-semibold text-white">{t.form}</a>

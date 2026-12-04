@@ -19,3 +19,14 @@
 - **Not run / blocked:** Architecture check requires the repository’s declared TypeScript dependency; full `npm test`, type-check and build were not run because this checkout lacks the project runtime dependencies.
 - **Clinical/privacy approval:** Required before any operational integration. The feature remains `implemented_unverified` and is not patient-facing.
 - **Next action:** Independent clinical/privacy review and CI verification before any route or workflow integration.
+
+
+## 2026-12-05 — PUBLIC-EDITORIAL-DESIGN
+- **Objective:** Apply the requested restrained public-site typography and visual rules without changing patient coordination behavior.
+- **Workspace:** Fresh local clone at `/home/ubuntu/work-mmv-medical`, branch `main`; no commit, push, PR or deployment.
+- **Changed:** Public homepage, about, treatment, contact, calculator, dental-tourism and privacy surfaces; localized journey/privacy pages; shared public typography; existing Bosphorus hero asset.
+- **Image source:** Replaced the illustrated hero with Spenser Sembrat’s Istanbul/Bosphorus photograph from [Unsplash](https://unsplash.com/photos/view-of-istanbul-skyline-with-mosques-and-bosphorus-strait-UM_YUJUGK6g), available under the [Unsplash License](https://unsplash.com/license). Kept dental-model illustrations limited to relevant treatment categories with explicit descriptive alt text; the general oral-health and “where to begin” cards remain text-only rather than use unrelated photos.
+- **Verification:** `npm run harness:check` passed; `npm test` passed 7/7; `npm run type-check` passed; `npm run lint` passed with no warnings/errors; `npm run architecture:check` passed; `npm run build` completed and generated all 34 static pages; `git diff --check` clean.
+- **Install note:** `npm ci` completed and reported 9 dependency audit findings (1 moderate, 6 high, 2 critical); no audit fix or dependency change was attempted.
+- **Clinical/privacy review:** No patient data, production services, CRM, patient communications or clinical content/workflow changes were used. Existing enquiry and planner controls remain intact; no clinical approval is requested for this presentation-only change.
+- **Release status:** All work remains local and uncommitted; do not deploy without separate authorization.
