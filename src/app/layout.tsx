@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     siteName: 'MMV Medical',
     title: 'MMV Medical — Dental Care Coordination in Istanbul',
     description: 'Personal coordination for international patients exploring dental care in Istanbul.',
-    images: [{ url: '/images/istanbul-bosphorus-hero.jpg', width: 1824, height: 2280, alt: 'Editorial view of Istanbul across the Bosphorus at golden hour' }],
+    images: [{ url: '/images/istanbul-bosphorus-hero.jpg', width: 3000, height: 2000, alt: 'Photograph of Istanbul’s historic skyline and Bosphorus strait' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -53,7 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@300;400;500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@300;400;500&display=swap"
           rel="stylesheet"
         />
 

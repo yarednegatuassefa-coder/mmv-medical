@@ -58,9 +58,8 @@ export default function PrivacyPolicyPage() {
               Important: this is an operational notice, not a substitute for jurisdiction-specific legal advice. MMV must confirm its legal entity, data-controller identity, actual retention schedule, processor contracts and international-transfer safeguards before relying on it as a final legal policy.
             </div>
             <div className="space-y-9">
-              {sections.map((section, index) => (
+              {sections.map((section) => (
                 <section key={section.title} className="border-b border-[#14283b]/10 pb-8">
-                  <p className="mb-3 font-mono text-[10px] tracking-[.18em] text-[#967744]">0{index + 1}</p>
                   <h2 className="mb-3 font-display text-3xl font-semibold text-[#14283b]">{section.title}</h2>
                   <p className="max-w-3xl text-sm leading-8 text-[#536170]">{section.body}</p>
                 </section>

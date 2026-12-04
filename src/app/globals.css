@@ -178,3 +178,66 @@ body { background: #f7f5f0; color: #12243a; text-rendering: optimizeLegibility; 
   input, select, textarea { font-size: 16px; }
   .site-nav__mobile { padding-bottom: env(safe-area-inset-bottom); }
 }
+
+/* Public experience type and spacing rules. Keep the established Outfit body,
+   Cormorant heading face, and navy/gold palette; remove display-font italics. */
+body { font-family: var(--font-outfit), system-ui, sans-serif; font-weight: 400; }
+.site-main .site-hero .eyebrow,
+.site-main .section-intro > .eyebrow,
+.site-main .site-section > .site-shell > .grid > div > .eyebrow,
+.site-main .contact-panel > .eyebrow,
+.site-main .site-cta .eyebrow { display: none; }
+
+.site-main :is(h1, h2, h3),
+.public-home :is(h1, h2, h3),
+.localized-public :is(h1, h2, h3) {
+  font-family: var(--font-cormorant), Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 500 !important;
+  text-wrap: balance;
+}
+.site-main :is(h1, h2, h3) em,
+.public-home :is(h1, h2, h3) em,
+.localized-public :is(h1, h2, h3) em { font-style: normal; font-weight: inherit; }
+.site-main h1,
+.public-home h1,
+.localized-public h1 {
+  font-size: clamp(2.9rem, 6vw, 5rem) !important;
+  letter-spacing: -.045em !important;
+  line-height: .99 !important;
+}
+.site-main h2,
+.public-home h2,
+.localized-public h2 {
+  font-size: clamp(2.15rem, 4vw, 3.25rem) !important;
+  letter-spacing: -.032em !important;
+  line-height: 1.06 !important;
+}
+.site-main h3,
+.public-home h3,
+.localized-public h3 {
+  font-size: 1.4rem !important;
+  letter-spacing: -.015em !important;
+  line-height: 1.18 !important;
+}
+.site-main .treatment-card h3,
+.public-home article h3 { font-size: 1.3rem !important; }
+.site-main .planner-group h3 { font-size: 1.3rem !important; }
+.site-main .planner-result h3 { font-size: 1.4rem !important; }
+.site-main .site-section { padding-block: clamp(4.25rem, 7.5vw, 6.5rem); }
+.site-main .section-copy,
+.site-main .prose-column,
+.public-home p { font-weight: 400; }
+.site-main .treatment-card__intro { font-weight: 400; }
+
+/* Decorative card numbers add noise; ordered process steps remain numbered. */
+.site-main .principle-card__top span,
+.site-main .question-grid span { display: none; }
+.site-main .principle-card__top { justify-content: flex-end; }
+
+@media (max-width: 680px) {
+  .site-main h1, .public-home h1, .localized-public h1 {
+    font-size: clamp(2.6rem, 12vw, 3.7rem) !important;
+  }
+  .site-main .site-section { padding-block: 4rem; }
+}
