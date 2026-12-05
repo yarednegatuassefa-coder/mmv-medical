@@ -73,7 +73,7 @@ Follow the portfolio [Architecture Quality Standard](https://github.com/yaredneg
 
 
 ## Portfolio agent operating system
-- Apply the portfolio [Agent Operating System](https://github.com/yarednegatuassefa-coder/home/blob/feat/portfolio-agent-operating-system/standards/agent-operating-system.md) to substantial and repeated agent workflows, alongside MMV's patient-safety, consent, privacy and human-review rules.
+- Apply the portfolio [Agent Operating System](https://github.com/yarednegatuassefa-coder/home/blob/main/standards/agent-operating-system.md) to substantial and repeated agent workflows, alongside MMV's patient-safety, consent, privacy and human-review rules.
 - Use the Home task-brief, skill, evaluation-grader and session-handoff templates. Read this repository's authoritative requirements, `failures.md` and current harness/progress state before acting; do not create duplicate memory or override project source-of-truth documents.
 - Convert repeated, corrected administrative workflows into narrow skills. Keep evaluation fixtures synthetic; never use patient records or real contact details. Do not claim evaluation success until cases are actually run and independently reviewed.
 - Use isolated branches/worktrees for independent tasks. No agent may diagnose, promise clinical outcomes/prices, send patient communications, write CRM records, access patient data or bypass the required human approval.
