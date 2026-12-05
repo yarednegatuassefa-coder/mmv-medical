@@ -73,14 +73,6 @@ Follow the portfolio [Architecture Quality Standard](https://github.com/yaredneg
 
 
 ## Portfolio agent operating system
-- Apply the portfolio [Agent Operating System](https://github.com/yarednegatuassefa-coder/home/blob/feat/portfolio-agent-operating-system/standards/agent-operating-system.md) to substantial and repeated agent workflows, alongside this repository's domain rules and [Workflow Governance](docs/workflow-governance.md).
-- Use the Home task-brief, skill, evaluation-grader and session-handoff templates. Read this repository's authoritative requirements and current harness/progress state before acting; do not create duplicate memory or override project source-of-truth documents.
-- Convert repeated, corrected workflows into narrow skills. Keep synthetic evaluation fixtures labelled and separate from real outcomes. Do not claim evaluation success until the cases are actually run and independently reviewed.
-- Use isolated branches/worktrees for independent parallel tasks. No agent may bypass this repository's privacy, financial, clinical, learning-integrity, workspace-isolation, release or human-approval boundaries.
-- Record decisions, verification evidence, unresolved gaps and next actions in the repository's existing durable project records.
-
-
-## Portfolio agent operating system
 - Apply the portfolio [Agent Operating System](https://github.com/yarednegatuassefa-coder/home/blob/feat/portfolio-agent-operating-system/standards/agent-operating-system.md) to substantial and repeated agent workflows, alongside MMV's patient-safety, consent, privacy and human-review rules.
 - Use the Home task-brief, skill, evaluation-grader and session-handoff templates. Read this repository's authoritative requirements, `failures.md` and current harness/progress state before acting; do not create duplicate memory or override project source-of-truth documents.
 - Convert repeated, corrected administrative workflows into narrow skills. Keep evaluation fixtures synthetic; never use patient records or real contact details. Do not claim evaluation success until cases are actually run and independently reviewed.
