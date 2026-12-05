@@ -78,3 +78,9 @@ Follow the portfolio [Architecture Quality Standard](https://github.com/yaredneg
 - Convert repeated, corrected administrative workflows into narrow skills. Keep evaluation fixtures synthetic; never use patient records or real contact details. Do not claim evaluation success until cases are actually run and independently reviewed.
 - Use isolated branches/worktrees for independent tasks. No agent may diagnose, promise clinical outcomes/prices, send patient communications, write CRM records, access patient data or bypass the required human approval.
 - Record decisions, verification evidence, unresolved gaps and next actions in the repository's existing durable project records.
+
+
+## Experimental workflow skill
+- Use .agents/skills/consent-first-administrative-intake/SKILL.md for consent-first administrative intake and draft-only coordination. This skill is experimental and adds no permissions.
+- Its synthetic evaluation baseline is in evals/skills/consent-first-administrative-intake; cases 006–010 are held out and not yet executed.
+- Clinical, privacy, consent and human-review rules in AGENTS.md, CLAUDE.md, failures.md and REVIEW.md take precedence.
