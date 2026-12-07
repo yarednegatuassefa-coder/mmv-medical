@@ -1,8 +1,8 @@
 # MMV Medical — Provider & Compliance Readiness Register
 
-**Assessment date:** 7 December 2026  
-**Assessment type:** Repository/source-document review; not a legal opinion, clinical audit, provider credential verification or production-system certification.  
-**Current decision:** **NOT READY for provider-led patient acquisition, referral claims, booking promises or treatment-package sales.**  
+**Assessment date:** 7 December 2026
+**Assessment type:** Repository/source-document review; not a legal opinion, clinical audit, provider credential verification or production-system certification.
+**Current decision:** **NOT READY for provider-led patient acquisition, referral claims, booking promises or treatment-package sales.**
 **Permitted posture:** Non-promissory education and enquiry capture with current privacy/consent controls, subject to legal review and owner approval.
 
 ## 1. Executive assessment
