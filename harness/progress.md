@@ -30,3 +30,13 @@
 - **Install note:** `npm ci` completed and reported 9 dependency audit findings (1 moderate, 6 high, 2 critical); no audit fix or dependency change was attempted.
 - **Clinical/privacy review:** No patient data, production services, CRM, patient communications or clinical content/workflow changes were used. Existing enquiry and planner controls remain intact; no clinical approval is requested for this presentation-only change.
 - **Release status:** All work remains local and uncommitted; do not deploy without separate authorization.
+
+
+## 2026-12-07 — PROVIDER-COMPLIANCE-READINESS-001
+- **Objective:** Establish a documented readiness decision for provider onboarding and compliant patient acquisition.
+- **Changed:** Added `docs/provider-compliance-readiness.md` and README navigation. The register defines evidence requirements, hard stops, legal/privacy review, accountable approvers and launch gates.
+- **Evidence reviewed:** Existing clinical marketing claims register (all listed claim classes Pending); public enquiry form copy (MMV says provider network is being built and does not promise availability); source form validation and consent capture; lead-capture action (response/optional marketing consent metadata; CRM sync disabled); privacy notice (entity/controller, retention, processors and international transfers still to be confirmed); workflow governance and harness records.
+- **Decision:** Not ready for provider-led patient acquisition, booking promises, provider claims or referral-fee activity. Non-promissory information and consented enquiry capture only, subject to owner/legal approval.
+- **Privacy:** Source-only review. No patient/CRM records, production database, provider portal, credentials or private clinic documents accessed. No patient messages, CRM writes, marketing publication, external calls or deployment.
+- **Verification:** Documentation and source inspection only; no application code changed and runtime tests not applicable.
+- **Next action:** Owner identifies intended first provider and jurisdictions; obtains official licence/credential evidence; appoints clinical reviewer; commissions legal/privacy review; signs provider agreement before acquisition pilot.
