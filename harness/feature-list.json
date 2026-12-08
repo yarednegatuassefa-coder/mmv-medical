@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "mmv-medical",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-12-08",
   "features": [
     {
       "id": "LETTER5-003",
@@ -96,6 +96,30 @@
       "owner_approval_required": true,
       "evidence": [],
       "notes": "Initial state only; maintain it as real work progresses."
+    },
+    {
+      "id": "P0-MMV-MEDICAL-AUTH-EGRESS",
+      "title": "Fail-closed message generation and treatment-plan PDF approval gates",
+      "status": "implemented_unverified",
+      "priority": "critical",
+      "acceptance_criteria": [
+        "Message generation does not call a provider unless server-side authorization, enablement and qualified approval all pass",
+        "Sensitive sentinel inputs are rejected before the provider callback",
+        "Treatment-plan PDFs remain unavailable pending qualified human approval"
+      ],
+      "verification": [
+        "npm run harness:check",
+        "npm test",
+        "npm run type-check",
+        "npm run architecture:check"
+      ],
+      "risk": "critical",
+      "owner_approval_required": true,
+      "evidence": [
+        "Synthetic deterministic gate tests passed 4/4 on 2026-12-08; full repository tests passed 11/11.",
+        "Message and treatment-plan PDF routes now deny requests by default and contain no provider/PDF generator imports."
+      ],
+      "notes": "No provider use or PDF generation enabled. Independent qualified clinical/privacy approval and dependency-backed type/architecture verification remain outstanding."
     }
   ]
 }

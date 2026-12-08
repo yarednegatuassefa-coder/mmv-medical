@@ -40,3 +40,15 @@
 - **Privacy:** Source-only review. No patient/CRM records, production database, provider portal, credentials or private clinic documents accessed. No patient messages, CRM writes, marketing publication, external calls or deployment.
 - **Verification:** Documentation and source inspection only; no application code changed and runtime tests not applicable.
 - **Next action:** Owner identifies intended first provider and jurisdictions; obtains official licence/credential evidence; appoints clinical reviewer; commissions legal/privacy review; signs provider agreement before acquisition pilot.
+
+
+## 2026-12-08 — P0-MMV-MEDICAL-AUTH-EGRESS
+- **Objective:** Add a fail-closed server-side gate for message-generation egress and block treatment-plan PDF generation until qualified approval exists.
+- **Branch:** `roadmap/p0-mmv-medical` (local only; no commit or push).
+- **Changed:** Replaced the Anthropic-backed message route with a hard-disabled server gate; added `src/lib/message-generation-gate.mjs` and synthetic provider-call boundary tests; disabled the treatment-plan PDF endpoint before request parsing or PDF generation; updated the feature ledger.
+- **Verification:** `npm run harness:check` passed; focused `node --check` and `node --test tests/message-generation-gate.test.mjs` passed 4/4; `npm test` passed 11/11; `git diff --check` clean; confirmed gated routes have no Anthropic/PDF/Supabase imports.
+- **Not run / blocked:** `npm run type-check` could not pass because project dependencies/types are absent (2,227 missing-dependency-derived errors); `npm run architecture:check` reports missing TypeScript devDependency. No dependency installation was attempted.
+- **Privacy / egress:** Synthetic sentinels only; no credentials, patient data, external data, provider calls, CRM, production systems, PDFs, or migrations used.
+- **Clinical/privacy approval:** Required before message-generation enablement, PDF generation, or operational use. No approval mechanism is integrated, and both endpoints stay disabled.
+- **Risks:** Existing UI may still expose buttons for endpoints that now return 403; future changes must not enable server flags based on request-body values. Sensitive-value detection is defense-in-depth, not a substitute for minimizing data or formal approval.
+- **Next action:** Obtain qualified clinical/privacy review, define trusted server-side authentication/approval records, restore dependencies in an authorized environment, and run type/architecture/build checks before any later enablement.
