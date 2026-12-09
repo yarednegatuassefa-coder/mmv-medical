@@ -52,3 +52,13 @@
 - **Clinical/privacy approval:** Required before message-generation enablement, PDF generation, or operational use. No approval mechanism is integrated, and both endpoints stay disabled.
 - **Risks:** Existing UI may still expose buttons for endpoints that now return 403; future changes must not enable server flags based on request-body values. Sensitive-value detection is defense-in-depth, not a substitute for minimizing data or formal approval.
 - **Next action:** Obtain qualified clinical/privacy review, define trusted server-side authentication/approval records, restore dependencies in an authorized environment, and run type/architecture/build checks before any later enablement.
+
+## 2026-12-07 — PROVIDER-PARTNER-READINESS
+- **Objective:** Prepare the supply-side business-development and regulatory-readiness pack for a potential MMV provider network.
+- **Branch:** `feat/mmv-provider-partner-readiness`
+- **Changed:** `docs/partner-acquisition/authorization-and-provider-readiness.md`; includes a regulatory gate, preliminary provider eligibility checklist, weighted due-diligence scorecard, partnership term checklist, English/Turkish B2B outreach drafts, gated 30-day plan, and commercial metrics.
+- **Evidence basis:** Reviewed the 26 April 2025 Turkish Regulation on International Health Tourism and Tourist Health (Official Gazette No. 32882), including Articles 4–6 and Annex 1/B. The regulation separately requires authorisation for healthcare facilities and intermediary organisations; facility certificates are issued by the Ministry of Health and intermediary certificates by USHAŞ.
+- **Verification:** Documentation-only change; source file read before write. No application code, schema, dependencies, patient data, CRM, provider contact, patient communication, external account, or production system was changed or accessed. No runtime tests are applicable to the new Markdown document.
+- **Critical unresolved gate:** MMV's exact legal entity, Turkish registration, intermediary authorisation status, and the legal classification of its current website/enquiry/coordination activities remain unverified. Turkish counsel must issue a written opinion before regulated activity, provider matching, patient scheduling, travel arrangements, patient funds, or commission arrangements.
+- **Release status:** Draft PR only. No external outreach, contract, live patient acquisition, merge, or deployment has been performed.
+- **Next action:** Obtain Turkish regulatory counsel's written operating-model and authorisation assessment; only then begin provider verification and permitted B2B discussions.

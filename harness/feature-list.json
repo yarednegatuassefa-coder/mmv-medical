@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "mmv-medical",
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-07",
   "features": [
     {
       "id": "LETTER5-003",
@@ -120,6 +120,31 @@
         "Message and treatment-plan PDF routes now deny requests by default and contain no provider/PDF generator imports."
       ],
       "notes": "No provider use or PDF generation enabled. Independent qualified clinical/privacy approval and dependency-backed type/architecture verification remain outstanding."
+    },
+    {
+      "id": "PARTNER-001",
+      "title": "Provider partnership and authorisation readiness",
+      "status": "planned",
+      "priority": "critical",
+      "acceptance_criteria": [
+        "Turkish counsel provides a written classification of MMV's proposed activities and authorisation pathway",
+        "MMV legal entity and intermediary authorisation status are evidenced",
+        "Prospective providers pass independent legal identity, facility licence and current health-tourism authorisation checks",
+        "Provider due-diligence scorecard and document register are completed",
+        "Commercial agreement, privacy/data-flow terms and patient-safety escalation responsibilities receive required legal and owner approval"
+      ],
+      "verification": [
+        "Review docs/partner-acquisition/authorization-and-provider-readiness.md",
+        "Attach counsel's written opinion to restricted legal records",
+        "Verify provider authorisation against official sources before contract",
+        "Record owner approval and legal sign-off before any live activity"
+      ],
+      "risk": "critical",
+      "owner_approval_required": true,
+      "evidence": [
+        "Internal readiness pack drafted on 2026-12-07; no provider or MMV authorisation status has been independently evidenced."
+      ],
+      "notes": "Planning documentation only. Does not authorise provider matching, patient coordination, travel/accommodation arrangements, patient-fund handling, referral commissions, external outreach, or live patient acquisition."
     }
   ]
 }
