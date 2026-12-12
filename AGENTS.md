@@ -84,3 +84,9 @@ Follow the portfolio [Architecture Quality Standard](https://github.com/yaredneg
 - Use .agents/skills/consent-first-administrative-intake/SKILL.md for consent-first administrative intake and draft-only coordination. This skill is experimental and adds no permissions.
 - Its synthetic evaluation baseline is in evals/skills/consent-first-administrative-intake; cases 006–010 are held out and not yet executed.
 - Clinical, privacy, consent and human-review rules in AGENTS.md, CLAUDE.md, failures.md and REVIEW.md take precedence.
+
+## C++ 3D Styles video workflow
+
+For an explicitly requested brand film, service explainer, procedural 3D scene or C++-generated video, follow [the MMV C++ 3D Styles integration guide](docs/cpp-3d-styles-integration.md). Read the upstream [630-style repository](https://github.com/petergpt/cpp-3d-styles), especially its `AGENTS.md` and `skills/code-to-video-cpp/SKILL.md`, plus the portfolio [C++ visual production standard](https://github.com/yarednegatuassefa-coder/home/blob/feat/portfolio-cpp-visual-engine-standard/standards/portfolio-code-driven-visual-production.md).
+
+This workflow is for requested videos and moving scenes only. It does not replace patient-facing UI, evidence-based clinical diagrams or approved medical imagery. Use synthetic data only; no patient data may be sent to external tools. All existing clinical, privacy, consent, compliance and human-review requirements remain controlling. No clinical approval, publication or production action is authorized by this workflow.
