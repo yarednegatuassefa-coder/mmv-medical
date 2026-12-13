@@ -54,7 +54,8 @@ export default function HomePage() {
         <section className="relative isolate">
           <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_75%_15%,rgba(200,164,90,0.16),transparent_42%),linear-gradient(135deg,#f7f5f0_0%,#f1eee7_100%)]" />
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-14 sm:px-8 md:min-h-[680px] md:grid-cols-[1.02fr_0.98fr] md:gap-10 md:px-12 md:py-20">
-            <div className="relative z-10 max-w-2xl">
+            <div className="relative z-10 max-w-2xl mmv-hero-copy">
+              <p className="mmv-editorial-kicker"><span>MMV MEDICAL</span><i aria-hidden="true" /> INTERNATIONAL COORDINATION · ISTANBUL</p>
               <h1 className="font-display text-[clamp(3.2rem,7vw,6.4rem)] font-medium leading-[0.94] tracking-[-0.045em] text-[#12243a]">
                 A more considered way to explore <span className="text-[#a47d37]">dental care</span> in Istanbul.
               </h1>
@@ -71,7 +72,8 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-[590px] md:ml-auto">
+            <div className="relative mx-auto w-full max-w-[590px] md:ml-auto mmv-hero-visual">
+              <span className="mmv-image-caption">ISTANBUL · TÜRKİYE</span>
               <div className="relative aspect-[3/2] overflow-hidden rounded-[2px] bg-[#d9d4c9] shadow-[0_30px_80px_rgba(18,36,58,0.18)]">
                 <Image
                   src="/images/istanbul-bosphorus-hero.jpg"
