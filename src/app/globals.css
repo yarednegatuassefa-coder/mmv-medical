@@ -254,3 +254,36 @@ body { font-family: var(--font-outfit), system-ui, sans-serif; font-weight: 400;
 .site-main a:focus-visible,.site-main button:focus-visible{outline:3px solid #c8a45a;outline-offset:4px}
 @media(max-width:680px){.site-main .site-nav__inner{min-height:68px}.site-main .site-hero{background-position:center}.site-main .treatment-grid{gap:12px}}
 @media(prefers-reduced-motion:reduce){.site-main .principle-card,.site-main .treatment-card,.site-main .planner-group,.site-main .planner-result{transition:none}}
+
+
+/* MMV public experience redesign — editorial hierarchy and clearer coordination positioning. */
+.public-home{--mmv-ink:#13263b;--mmv-gold:#b48c4c;--mmv-paper:#f4f1e9;background:#f4f1e9}
+.public-home>section:first-of-type{position:relative;background:#f4f1e9}
+.public-home>section:first-of-type:after{content:"";position:absolute;pointer-events:none;top:0;right:0;width:34%;height:100%;background:linear-gradient(180deg,rgba(180,140,76,.08),transparent 65%);z-index:0}
+.public-home .mmv-hero-copy{padding-block:20px}
+.public-home .mmv-editorial-kicker{display:flex;align-items:center;gap:12px;margin:0 0 26px;color:#66717a;font:700 9px/1.3 var(--font-sans),Arial,sans-serif;letter-spacing:.17em}
+.public-home .mmv-editorial-kicker span{color:#a47d37}
+.public-home .mmv-editorial-kicker i{display:inline-block;width:30px;height:1px;background:#b48c4c}
+.public-home h1{max-width:760px;font-size:clamp(3.4rem,7.2vw,7rem);line-height:.93;letter-spacing:-.06em;text-wrap:balance}
+.public-home h1 span{font-style:italic}
+.public-home .mmv-hero-visual{padding:0 0 24px 24px}
+.public-home .mmv-hero-visual:before{content:"";position:absolute;inset:24px 24px 0 0;border:1px solid rgba(164,125,55,.72);pointer-events:none}
+.public-home .mmv-hero-visual>div:first-of-type{position:relative;z-index:1}
+.public-home .mmv-hero-visual img{filter:saturate(.88) contrast(1.04)}
+.public-home .mmv-image-caption{position:absolute;z-index:2;left:0;top:0;padding:11px 14px;background:#13263b;color:#f7f3e9;font:700 9px/1.2 var(--font-sans),Arial,sans-serif;letter-spacing:.16em}
+.public-home #approach{position:relative;z-index:1;background:#13263b;color:#fff;border:0}
+.public-home #approach h3{font-family:var(--font-cormorant),Georgia,serif;font-size:27px;font-weight:600;color:#fff}
+.public-home #approach p{color:rgba(255,255,255,.66)}
+.public-home #approach>div>div{position:relative;padding:10px 22px 10px 0}
+.public-home #approach>div>div:before{content:"";position:absolute;top:0;left:0;width:34px;height:2px;background:#c6a15f}
+.public-home #treatments{padding-top:clamp(5rem,9vw,8rem);padding-bottom:clamp(5rem,9vw,8rem)}
+.public-home #treatments h2{font-size:clamp(2.8rem,5.4vw,5rem);line-height:.98}
+.public-home #treatments article{border:0;background:#fff;box-shadow:0 16px 50px rgba(19,38,59,.07)}
+.public-home #treatments article>div:first-child{position:relative}
+.public-home #treatments article>div:first-child:after{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.5);pointer-events:none}
+.public-home #treatments article>div:last-child{padding:28px}
+.public-home #treatments article h3{font-size:29px}
+.public-home #treatments article p{line-height:1.8}
+.public-home>section.bg-\[\#12243a\]{background:#13263b}
+.public-home .contact-panel{box-shadow:0 22px 65px rgba(0,0,0,.12);border:0}
+@media(max-width:767px){.public-home .mmv-editorial-kicker{font-size:8px;letter-spacing:.11em}.public-home h1{font-size:clamp(3.1rem,13vw,5rem)}.public-home .mmv-hero-visual{padding:0 0 16px 16px}.public-home .mmv-hero-visual:before{inset:16px 16px 0 0}.public-home .mmv-image-caption{font-size:8px;padding:9px 11px}.public-home #approach>div>div{padding:18px 0}}
