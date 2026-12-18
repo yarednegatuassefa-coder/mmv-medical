@@ -43,6 +43,9 @@ Use only the skill or skills relevant to the requested deliverable; do not chain
 Skill availability does not authorize tool/dependency installation, paid API or model use, external account connections, production or patient-data access, migrations, deployment, publication, CRM writes, or patient-facing messages. Obtain separate explicit authorization and required human/clinical review before such actions. Never send patient identifiers, health details, private communications, or medical records to external tools or agents.
 
 
+## Portfolio Tech Credit
+Apply the portfolio [Tech Credit Standard](https://github.com/yarednegatuassefa-coder/home/blob/main/standards/tech-credit.md) and maintain this project's [Tech Credit register](docs/tech-credit-register.md) for material deferrals. Never defer patient privacy, consent, clinical review, safety, required human approval, secure patient coordination or essential audit/data capture. Optional AI or automation may be deferred only with a documented cost-of-waiting assessment, owner, fallback and reassessment trigger.
+
 ## Workflow quality and evaluation
 Follow the portfolio [Workflow Quality and Evaluation Standard](https://github.com/yarednegatuassefa-coder/home/blob/main/standards/workflow-quality.md) and this repository's [workflow governance plan](docs/workflow-governance.md) for repeated or agent-assisted workflows. Evaluate both task outcome and process trajectory. Use synthetic patient scenarios, privacy-minimized evidence and qualified human review. No patient-facing messages, treatment plans/prices, CRM writes or clinical decisions bypass existing approval gates.
 
