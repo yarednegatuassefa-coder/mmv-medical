@@ -1,5 +1,5 @@
 -- Run against a disposable Supabase-compatible PostgreSQL database
--- after applying supabase/migrations/004_profile_role_column_privileges.sql.
+-- after applying supabase/proposals/profile-role-column-privileges.sql.
 DO $$
 BEGIN
   IF has_column_privilege('authenticated', 'public.profiles', 'role', 'UPDATE') THEN
