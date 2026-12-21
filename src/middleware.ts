@@ -23,17 +23,19 @@ export async function middleware(request: NextRequest) {
     }
   );
 
-  const { data: { session } } = await supabase.auth.getSession();
+  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  const authenticated = !authError && Boolean(user);
 
-  // Protect the real app routes
+  // Middleware is a navigation gate; server actions and database policies
+  // remain responsible for authorization at the data boundary.
   if (request.nextUrl.pathname.startsWith('/app')) {
-    if (!session) {
+    if (!authenticated) {
       return NextResponse.redirect(new URL('/login', request.url));
     }
   }
 
-  // Redirect logged-in users away from login page
-  if (request.nextUrl.pathname === '/login' && session) {
+  // Redirect authenticated users away from the login page
+  if (request.nextUrl.pathname === '/login' && authenticated) {
     return NextResponse.redirect(new URL('/app/dashboard', request.url));
   }
 
