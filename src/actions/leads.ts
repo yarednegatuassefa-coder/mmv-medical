@@ -3,7 +3,7 @@
 import { createServiceClient } from '@/lib/supabase/server'
 import { leadFormSchema, leadUpdateSchema, manualLeadSchema, noteSchema } from '@/lib/validations/schemas'
 import type { LeadFormData } from '@/lib/validations/schemas'
-import type { Lead, Profile } from '@/types/database'
+import type { Lead } from '@/types/database'
 
 const PRIVACY_NOTICE_VERSION = '2026-11-28'
 
