@@ -34,7 +34,7 @@ export async function capturePublicLead(
 
   const parsed = leadFormSchema.safeParse(data)
   if (!parsed.success) {
-    return { success: false, error: parsed.error.errors[0]?.message ?? 'Validation error' }
+    return { success: false, error: parsed.error.issues[0]?.message ?? 'Validation error' }
   }
 
   const supabase = await createServiceClient() as any
@@ -121,7 +121,7 @@ export async function capturePublicLead(
 export async function createManualLead(input: unknown) {
   const parsed = manualLeadSchema.safeParse(input)
   if (!parsed.success) {
-    return { success: false, error: parsed.error.errors[0]?.message ?? 'Invalid lead data' }
+    return { success: false, error: parsed.error.issues[0]?.message ?? 'Invalid lead data' }
   }
 
   const supabase = await createServiceClient() as any
