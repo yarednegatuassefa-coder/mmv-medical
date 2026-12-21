@@ -28,7 +28,7 @@ jobs:
           node-version: 22
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci
       - name: Block high and critical dependency advisories
         run: npm audit --audit-level=high
 
@@ -40,6 +40,8 @@ jobs:
 
       - name: Type-check
         run: npm run type-check
+      - name: Lint
+        run: npm run lint
 
       - name: Build Next.js application
         run: npm run build
