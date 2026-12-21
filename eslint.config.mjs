@@ -8,6 +8,7 @@ export default defineConfig([
   {
     rules: {
       "react/no-unescaped-entities": "off",
+      "@typescript-eslint/no-explicit-any": "warn",
       "@next/next/no-page-custom-font": "off",
     },
   },
