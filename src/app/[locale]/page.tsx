@@ -42,15 +42,19 @@ export function generateStaticParams() {
   return [{locale:'en'},{locale:'fr'},{locale:'ar'}]
 }
 
-export async function generateMetadata({params}:{params:{locale:string}}):Promise<Metadata>{
-  if (!['en','fr','ar'].includes(params.locale)) return {}
-  const locale=params.locale as Locale
-  return {title:`MMV Medical | ${locale.toUpperCase()}`,description:content[locale].intro}
+type LocalePageProps = { params: Promise<{ locale: string }> }
+
+export async function generateMetadata({ params }: LocalePageProps): Promise<Metadata> {
+  const { locale: requestedLocale } = await params
+  if (!['en', 'fr', 'ar'].includes(requestedLocale)) return {}
+  const locale = requestedLocale as Locale
+  return { title: `MMV Medical | ${locale.toUpperCase()}`, description: content[locale].intro }
 }
 
-export default function LocalizedJourneyPage({params}:{params:{locale:string}}) {
-  if (!['en','fr','ar'].includes(params.locale)) notFound()
-  const locale=params.locale as Locale
+export default async function LocalizedJourneyPage({ params }: LocalePageProps) {
+  const { locale: requestedLocale } = await params
+  if (!['en', 'fr', 'ar'].includes(requestedLocale)) notFound()
+  const locale = requestedLocale as Locale
   const t=content[locale]
   const rtl=locale==='ar'
   return <main dir={rtl?'rtl':'ltr'} className="localized-public min-h-screen bg-[#f7f5f0] text-[#12243a]">
