@@ -5,6 +5,29 @@ import type { Lead } from '@/types/database'
 
 export const metadata: Metadata = { title: 'Analytics | MMV Medical' }
 
+function Bar({ label, n, max, color }: { label: string; n: number; max: number; color?: string }) {
+  return (
+    <div className="flex items-center gap-3">
+      <div className="text-xs text-[#6b8f6b] w-40 flex-shrink-0 truncate">{label}</div>
+      <div className="flex-1 h-1.5 bg-[#1e2b1e] rounded-full overflow-hidden">
+        <div className="h-full rounded-full" style={{ width: `${(n / max) * 100}%`, background: color ?? '#3dd68c' }} />
+      </div>
+      <div className="font-mono text-xs text-[#6b8f6b] w-8 text-right">{n}</div>
+    </div>
+  )
+}
+
+function Card({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="bg-[#111a14] border border-white/[0.06] rounded-lg overflow-hidden">
+      <div className="px-4 py-3 border-b border-white/[0.06]">
+        <div className="font-mono text-[10px] tracking-widest uppercase text-[#6b8f6b]">{title}</div>
+      </div>
+      <div className="p-4 space-y-3">{children}</div>
+    </div>
+  )
+}
+
 export default async function AnalyticsPage() {
   const supabase = await createClient() as any
 
@@ -32,27 +55,6 @@ export default async function AnalyticsPage() {
 
   const totalValue = all.reduce((s, l) => s + (l.estimated_value ?? 0), 0)
   const converted  = all.filter(l => ['deposit_paid','confirmed','completed'].includes(l.stage)).length
-
-  function Bar({ label, n, max, color }: { label: string; n: number; max: number; color?: string }) {
-    return (
-      <div className="flex items-center gap-3">
-        <div className="text-xs text-[#6b8f6b] w-40 flex-shrink-0 truncate">{label}</div>
-        <div className="flex-1 h-1.5 bg-[#1e2b1e] rounded-full overflow-hidden">
-          <div className="h-full rounded-full" style={{ width: `${(n / max) * 100}%`, background: color ?? '#3dd68c' }} />
-        </div>
-        <div className="font-mono text-xs text-[#6b8f6b] w-8 text-right">{n}</div>
-      </div>
-    )
-  }
-
-  const Card = ({ title, children }: { title: string; children: React.ReactNode }) => (
-    <div className="bg-[#111a14] border border-white/[0.06] rounded-lg overflow-hidden">
-      <div className="px-4 py-3 border-b border-white/[0.06]">
-        <div className="font-mono text-[10px] tracking-widest uppercase text-[#6b8f6b]">{title}</div>
-      </div>
-      <div className="p-4 space-y-3">{children}</div>
-    </div>
-  )
 
   const maxCountry   = Math.max(...Object.values(byCountry), 1)
   const maxTreatment = Math.max(...Object.values(byTreatment), 1)
