@@ -37,6 +37,8 @@ jobs:
           path: build/npm-audit.json
           if-no-files-found: ignore
           retention-days: 14
+      - name: Block high and critical dependency advisories
+        run: npm audit --audit-level=high
       - name: Unit and contract tests
         run: npm test
       - name: Type check
