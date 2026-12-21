@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - run: npm ci
       - name: Capture dependency vulnerability report
@@ -43,6 +43,8 @@ jobs:
         run: npm test
       - name: Type check
         run: npm run type-check
+      - name: Lint
+        run: npm run lint
       - name: Architecture checks
         run: npm run architecture:check
       - name: Production build

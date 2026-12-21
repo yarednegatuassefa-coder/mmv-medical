@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 import type { Profile } from '@/types/database'
 
@@ -88,9 +89,9 @@ export function SettingsClient({ profile, email }: { profile: Profile; email: st
         <div className="p-4">
           <p className="text-xs text-[#6b8f6b] mb-3">Destructive actions. Cannot be undone.</p>
           <div className="flex gap-3">
-            <a href="/login" className="text-xs bg-[#e05252]/10 border border-[#e05252]/20 text-[#e05252] px-4 py-2 rounded hover:bg-[#e05252]/18 transition-colors">
+            <Link href="/login" className="text-xs bg-[#e05252]/10 border border-[#e05252]/20 text-[#e05252] px-4 py-2 rounded hover:bg-[#e05252]/18 transition-colors">
               Sign Out
-            </a>
+            </Link>
           </div>
         </div>
       </div>
