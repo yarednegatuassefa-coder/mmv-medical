@@ -78,7 +78,10 @@ function allowedProxyUrl(value: string): URL | null {
 
 async function readBoundedText(response: Response, maxBytes: number): Promise<string | null> {
   const declaredLength = Number(response.headers.get('content-length') ?? '0');
-  if (declaredLength > maxBytes) return null;
+  if (declaredLength > maxBytes) {
+    try { await response.body?.cancel(); } catch { /* connection already closed */ }
+    return null;
+  }
   const reader = response.body?.getReader();
   if (!reader) return null;
 
