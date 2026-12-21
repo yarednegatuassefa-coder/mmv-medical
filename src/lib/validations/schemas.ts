@@ -6,7 +6,7 @@ export const leadFormSchema = z.object({
   whatsapp: z.string().min(7, 'Enter a valid WhatsApp number').max(20)
     .regex(/^\+?[0-9\s\-()]+$/, 'Invalid phone number'),
   country: z.enum(['UK', 'Ireland', 'Netherlands', 'Belgium', 'Romania', 'Other'],
-    { errorMap: () => ({ message: 'Please select your country' }) }),
+    { error: 'Please select your country' }),
   // Keep initial intake to non-clinical coordination topics. Do not collect diagnoses,
   // treatment plans, symptoms, records or other health information in this public form.
   treatment_interest: z.enum([
@@ -15,9 +15,9 @@ export const leadFormSchema = z.object({
     'travel_planning',
     'coordination_support',
     'not_sure',
-  ], { errorMap: () => ({ message: 'Please choose what you need help with' }) }),
+  ], { error: 'Please choose what you need help with' }),
   response_consent: z.literal(true, {
-    errorMap: () => ({ message: 'Please confirm that MMV may use these details to respond to your enquiry' }),
+    error: 'Please confirm that MMV may use these details to respond to your enquiry',
   }),
   marketing_consent: z.boolean().default(false),
   // Honeypot — must be empty
@@ -67,8 +67,8 @@ export const kbSourceSchema = z.object({
   url: z.string().url().optional().or(z.literal('')),
   source_type: z.enum(['article','review','report','clinic_profile','regulation','price_data','other']).default('article'),
   language: z.string().default('en'),
-  tags: z.array(z.string()).default([]),
-  raw_content: z.string().min(50, 'Content too short — paste at least 50 characters'),
+  tags: z.array(z.string().max(50)).max(30).default([]),
+  raw_content: z.string().min(50, 'Content too short — paste at least 50 characters').max(50_000),
 })
 
 export type KbSourceFormData = z.infer<typeof kbSourceSchema>
