@@ -9,7 +9,7 @@ export function LeadFormSection() {
   const [state, setState] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [errorMsg, setErrorMsg] = useState('')
   const [waUrl, setWaUrl] = useState('')
-  const tsRef = useRef(Date.now())
+  const tsRef = useRef<number | null>(null)
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -17,6 +17,8 @@ export function LeadFormSection() {
     setErrorMsg('')
 
     const fd = new FormData(e.currentTarget)
+    const startedAt = tsRef.current ?? Date.now()
+    tsRef.current = startedAt
     const data = {
       full_name: fd.get('full_name') as string,
       email: fd.get('email') as string,
@@ -26,7 +28,7 @@ export function LeadFormSection() {
       response_consent: fd.get('response_consent') === 'on',
       marketing_consent: fd.get('marketing_consent') === 'on',
       website: fd.get('website') as string || undefined,
-      _ts: tsRef.current,
+      _ts: startedAt,
     }
 
     try {
