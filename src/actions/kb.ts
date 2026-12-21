@@ -25,7 +25,7 @@ function safeParseJSON(text: string) {
 // ── ADD SOURCE ────────────────────────────────────────────────
 export async function addKbSource(data: unknown) {
   const parsed = kbSourceSchema.safeParse(data)
-  if (!parsed.success) return { success: false, error: parsed.error.errors[0]?.message ?? 'Invalid data' }
+  if (!parsed.success) return { success: false, error: parsed.error.issues[0]?.message ?? 'Invalid data' }
 
   const supabase = await createServiceClient() as any
   const { data: { user } } = await supabase.auth.getUser()

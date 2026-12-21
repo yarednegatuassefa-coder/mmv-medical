@@ -17,7 +17,22 @@ const whatsappLeadSchema = z.object({
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json()
+    const declaredLength = Number(req.headers.get('content-length') ?? '0')
+    if (declaredLength > 8 * 1024) {
+      return NextResponse.json({ error: 'Request too large' }, { status: 413 })
+    }
+
+    const rawBody = await req.text()
+    if (new TextEncoder().encode(rawBody).byteLength > 8 * 1024) {
+      return NextResponse.json({ error: 'Request too large' }, { status: 413 })
+    }
+
+    let body: unknown
+    try {
+      body = JSON.parse(rawBody)
+    } catch {
+      return NextResponse.json({ error: 'Invalid submission' }, { status: 400 })
+    }
     const parsed = whatsappLeadSchema.safeParse(body)
     if (!parsed.success) {
       return NextResponse.json({ error: 'Invalid submission' }, { status: 400 })

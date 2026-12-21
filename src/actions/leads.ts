@@ -3,9 +3,23 @@
 import { createServiceClient } from '@/lib/supabase/server'
 import { leadFormSchema, leadUpdateSchema, manualLeadSchema, noteSchema } from '@/lib/validations/schemas'
 import type { LeadFormData } from '@/lib/validations/schemas'
-import type { Lead, Profile } from '@/types/database'
+import type { Lead } from '@/types/database'
 
 const PRIVACY_NOTICE_VERSION = '2026-11-28'
+
+async function getAuthorizedStaff(supabase: any) {
+  const { data: { user }, error: authError } = await supabase.auth.getUser()
+  if (authError || !user) return null
+
+  const { data: profile, error: profileError } = await supabase
+    .from('profiles')
+    .select('role')
+    .eq('id', user.id)
+    .single()
+
+  if (profileError || !profile || !['admin', 'manager'].includes(profile.role)) return null
+  return { user, role: profile.role as 'admin' | 'manager' }
+}
 
 // ── PUBLIC LEAD CAPTURE ──────────────────────────────────────
 export async function capturePublicLead(
@@ -20,7 +34,7 @@ export async function capturePublicLead(
 
   const parsed = leadFormSchema.safeParse(data)
   if (!parsed.success) {
-    return { success: false, error: parsed.error.errors[0]?.message ?? 'Validation error' }
+    return { success: false, error: parsed.error.issues[0]?.message ?? 'Validation error' }
   }
 
   const supabase = await createServiceClient() as any
@@ -107,22 +121,13 @@ export async function capturePublicLead(
 export async function createManualLead(input: unknown) {
   const parsed = manualLeadSchema.safeParse(input)
   if (!parsed.success) {
-    return { success: false, error: parsed.error.errors[0]?.message ?? 'Invalid lead data' }
+    return { success: false, error: parsed.error.issues[0]?.message ?? 'Invalid lead data' }
   }
 
   const supabase = await createServiceClient() as any
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return { success: false, error: 'Unauthorized' }
-
-  const { data: profileData } = await supabase
-    .from('profiles')
-    .select('role')
-    .eq('id', user.id)
-    .single()
-  const profile = profileData as Pick<Profile, 'role'> | null
-  if (!profile || !['admin', 'manager'].includes(profile.role)) {
-    return { success: false, error: 'You do not have permission to create leads' }
-  }
+  const staff = await getAuthorizedStaff(supabase)
+  if (!staff) return { success: false, error: 'You do not have permission to create leads' }
+  const { user } = staff
 
   const { data: lead, error } = await supabase
     .from('leads')
@@ -169,8 +174,9 @@ export async function createManualLead(input: unknown) {
 // ── UPDATE STAGE ─────────────────────────────────────────────
 export async function updateLeadStage(leadId: string, newStage: string, oldStage: string) {
   const supabase = await createServiceClient() as any
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return { success: false, error: 'Unauthorized' }
+  const staff = await getAuthorizedStaff(supabase)
+  if (!staff) return { success: false, error: 'Forbidden' }
+  const { user } = staff
 
   const { error } = await supabase.from('leads').update({ stage: newStage }).eq('id', leadId)
   if (error) return { success: false, error: error.message }
@@ -191,8 +197,9 @@ export async function updateLead(input: unknown) {
   if (!parsed.success) return { success: false, error: 'Invalid data' }
 
   const supabase = await createServiceClient() as any
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return { success: false, error: 'Unauthorized' }
+  const staff = await getAuthorizedStaff(supabase)
+  if (!staff) return { success: false, error: 'Forbidden' }
+  const { user } = staff
 
   const { id, ...updates } = parsed.data
   const { error } = await supabase.from('leads').update(updates).eq('id', id)
@@ -208,13 +215,8 @@ export async function updateLead(input: unknown) {
 // ── SOFT DELETE ───────────────────────────────────────────────
 export async function deleteLead(leadId: string) {
   const supabase = await createServiceClient() as any
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return { success: false, error: 'Unauthorized' }
-
-  const { data: profileData } = await supabase
-    .from('profiles').select('role').eq('id', user.id).single()
-  const profile = profileData as Pick<Profile, 'role'> | null
-  if (profile?.role !== 'admin') return { success: false, error: 'Admin only' }
+  const staff = await getAuthorizedStaff(supabase)
+  if (!staff || staff.role !== 'admin') return { success: false, error: 'Admin only' }
 
   const { error } = await supabase
     .from('leads').update({ deleted_at: new Date().toISOString() }).eq('id', leadId)
@@ -228,8 +230,9 @@ export async function addNote(input: unknown) {
   if (!parsed.success) return { success: false, error: 'Invalid note' }
 
   const supabase = await createServiceClient() as any
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return { success: false, error: 'Unauthorized' }
+  const staff = await getAuthorizedStaff(supabase)
+  if (!staff) return { success: false, error: 'Forbidden' }
+  const { user } = staff
 
   const { error } = await supabase.from('lead_notes').insert({
     lead_id: parsed.data.lead_id, content: parsed.data.content, created_by: user.id,

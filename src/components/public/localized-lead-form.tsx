@@ -57,13 +57,15 @@ export function LocalizedLeadForm({ locale }: { locale: Locale }) {
   const [state, setState] = useState<'idle'|'loading'|'success'|'error'>('idle')
   const [error, setError] = useState('')
   const [waUrl, setWaUrl] = useState('')
-  const startedAt = useRef(Date.now())
+  const startedAt = useRef<number | null>(null)
   const rtl = locale === 'ar'
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setState('loading')
     const fd = new FormData(e.currentTarget)
+    const submitStartedAt = startedAt.current ?? Date.now()
+    startedAt.current = submitStartedAt
     const payload = {
       full_name: String(fd.get('full_name') ?? ''),
       email: String(fd.get('email') ?? ''),
@@ -73,7 +75,7 @@ export function LocalizedLeadForm({ locale }: { locale: Locale }) {
       response_consent: fd.get('response_consent') === 'on',
       marketing_consent: fd.get('marketing_consent') === 'on',
       website: String(fd.get('website') ?? ''),
-      _ts: startedAt.current,
+      _ts: submitStartedAt,
     }
     try {
       const result = await capturePublicLead(payload as any)
