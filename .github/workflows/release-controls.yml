@@ -24,6 +24,19 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - name: Capture dependency vulnerability report
+        if: always()
+        run: |
+          mkdir -p build
+          npm audit --json > build/npm-audit.json || true
+      - name: Upload dependency vulnerability report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mmv-npm-audit
+          path: build/npm-audit.json
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Unit and contract tests
         run: npm test
       - name: Type check
