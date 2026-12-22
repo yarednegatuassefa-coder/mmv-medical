@@ -76,6 +76,8 @@ Follow the portfolio [Architecture Quality Standard](https://github.com/yaredneg
 
 
 ## Portfolio agent operating system
+
+- Apply the portfolio [Agent-Team Operating Model](https://github.com/yarednegatuassefa-coder/home/blob/agent-team-portfolio-operating-model/architecture/portfolio-agent-team-operating-model.md) for bounded parallel work and independent verification. MMV's specialist lanes are patient-journey design, source-backed healthcare content, localization, privacy/security and qualified human review. Use synthetic patient cases only; clinical, treatment, pricing, CRM and patient communications remain behind existing human approval gates.
 - Apply the portfolio [Agent Operating System](https://github.com/yarednegatuassefa-coder/home/blob/main/standards/agent-operating-system.md) to substantial and repeated agent workflows, alongside MMV's patient-safety, consent, privacy and human-review rules.
 - Use the Home task-brief, skill, evaluation-grader and session-handoff templates. Read this repository's authoritative requirements, `failures.md` and current harness/progress state before acting; do not create duplicate memory or override project source-of-truth documents.
 - Convert repeated, corrected administrative workflows into narrow skills. Keep evaluation fixtures synthetic; never use patient records or real contact details. Do not claim evaluation success until cases are actually run and independently reviewed.
