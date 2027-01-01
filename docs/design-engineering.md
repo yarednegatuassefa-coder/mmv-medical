@@ -14,3 +14,9 @@ A calm, accessible, multilingual healthcare-information and patient-coordination
 
 ## Evaluation
 Measure task comprehension, consent clarity, accessible form completion/error rate, language-switch reliability, keyboard/screen-reader usability and public-page performance. Use synthetic scenarios and synthetic data only. Clinical, privacy, pricing, legal and patient-facing approvals remain with qualified humans.
+
+## Tool selection
+- Use **Hallmark** for public-site audit and landing-page work, with explicit preservation of clinical claims, enquiry wiring and consent content.
+- Use **Impeccable** for accessibility, multilingual layout and responsive critique.
+- Use **Dimensional Drawing** for complex enquiry/consent components when a precise implementation handoff is needed.
+- Keep motion restrained; do not use GSAP or visual urgency patterns in patient coordination.
