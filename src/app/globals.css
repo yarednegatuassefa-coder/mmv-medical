@@ -325,3 +325,9 @@ body { font-family: var(--font-outfit), system-ui, sans-serif; font-weight: 400;
 a[aria-label^="EN "],
 a[aria-label^="FR "],
 a[aria-label^="AR "] { color: #526170 !important; }
+
+
+/* Final contrast remediation from live axe findings (WCAG AA). */
+.site-nav .brand__name span { color: #76551f !important; }
+.public-home #approach [class*="text-[#687582]"],
+.public-home #approach p { color: #d7dde3 !important; }
