@@ -90,7 +90,10 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="approach" className="border-y border-[#12243a]/8 bg-white">
+        <section id="approach" aria-labelledby="approach-heading" className="border-y border-[#12243a]/8 bg-white">
+          <div className="mx-auto max-w-7xl px-5 pt-10 sm:px-8 md:px-12">
+            <h2 id="approach-heading" className="sr-only">How MMV coordinates your journey</h2>
+          </div>
           <div className="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:px-8 md:grid-cols-3 md:gap-10 md:px-12 md:py-14">
             {SUPPORT.map(({ title, text }) => (
               <div key={title}>
