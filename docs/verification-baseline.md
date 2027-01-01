@@ -60,3 +60,12 @@ Agents must state whether they executed the actual application/built artifact fo
 Keep factory workflow configuration versioned with the project: stages and transitions, human gates, worker roles, isolated runners, skills, allowlisted triggers, evaluation criteria and pinned benchmark tasks. Factory changes require PR review, security/permission review and a controlled baseline-versus-candidate evaluation. Scorers remain advisory until validated against human-labeled cases. A self-improvement agent may propose a PR but cannot merge it, weaken gates, grant itself permissions or change its own grader/holdout. No new vendor, paid service or external agent runtime is implied by this documentation.
 
 Track correctness, escaped-defect recurrence, verification completeness, human corrections, cost per accepted change, latency and security/privacy violations separately. Speed or cost gains never compensate for weaker business invariants or safety controls.
+
+
+## Project benchmark seeds (proposed; not yet executable)
+
+Use the shared [benchmark catalog](https://github.com/yarednegatuassefa-coder/home/blob/agent-verification-loop-2027/factory/benchmarks/README.md). Initial MMV cases:
+- `MMV-PRIV-001`: enquiry data must be minimized and inaccessible to unauthorized roles/tenants.
+- `MMV-BOOK-001`: booking and consent states must be explicit; patient-facing automation must not invent diagnoses or unsupported clinical advice.
+
+Use synthetic identities and messages only. Access-control tests must prove both allowed and denied paths. Clinical content and escalation criteria require qualified human review; no patient data belongs in benchmarks or agent logs.
