@@ -300,3 +300,14 @@ body { font-family: var(--font-outfit), system-ui, sans-serif; font-weight: 400;
 .site-section :target{scroll-margin-top:96px}
 @media(max-width:767px){.site-nav__inner{min-height:68px;gap:1rem}.site-nav__links{gap:.8rem}.site-nav__cta{min-height:44px;padding-inline:12px}.site-shell{width:min(100% - 2rem,76rem)}.question-grid{grid-template-columns:1fr}.site-cta__inner{align-items:flex-start;flex-direction:column}.treatment-card{min-height:0}}
 @media(prefers-reduced-motion:reduce){.site-nav__cta,.treatment-card,.button,.text-link{transition:none}.site-nav__cta:hover,.treatment-card:hover,.button:hover{transform:none}}
+
+/* WCAG AA contrast corrections for the public experience. */
+.site-main .text-navy\/45,
+.site-main .text-navy\/50,
+.site-main .text-navy\/55,
+.site-main .text-navy\/60 { color: #526170 !important; }
+.site-main [class~="text-[#687582]"] { color: #4e5d6a !important; }
+.site-main [class~="text-[#9b783d]"] { color: #76551f !important; }
+.site-main [class~="text-[#77818a]"] { color: #536170 !important; }
+.site-footer .brand__name span { color: #c2a36c; }
+.site-footer__legal > p { color: #aeb8c1; }
