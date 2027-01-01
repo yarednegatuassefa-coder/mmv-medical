@@ -287,3 +287,16 @@ body { font-family: var(--font-outfit), system-ui, sans-serif; font-weight: 400;
 .public-home>section.bg-\[\#12243a\]{background:#13263b}
 .public-home .contact-panel{box-shadow:0 22px 65px rgba(0,0,0,.12);border:0}
 @media(max-width:767px){.public-home .mmv-editorial-kicker{font-size:8px;letter-spacing:.11em}.public-home h1{font-size:clamp(3.1rem,13vw,5rem)}.public-home .mmv-hero-visual{padding:0 0 16px 16px}.public-home .mmv-hero-visual:before{inset:16px 16px 0 0}.public-home .mmv-image-caption{font-size:8px;padding:9px 11px}.public-home #approach>div>div{padding:18px 0}}
+
+
+/* MMV public experience refinement: accessible navigation, reading and enquiry controls. */
+.site-nav__links>a:focus-visible,.site-nav__cta:focus-visible,.site-nav__toggle:focus-visible,.button:focus-visible,.text-link:focus-visible{outline:2px solid #b18c4d;outline-offset:4px}
+.site-nav__links>a:not(.site-nav__cta){min-height:40px;display:inline-flex;align-items:center}
+.site-nav__cta{min-height:46px}
+.button{min-height:48px}
+.contact-panel,.principle-card,.treatment-card{overflow-wrap:anywhere}
+.contact-panel input:focus-visible,.contact-panel textarea:focus-visible,.contact-panel select:focus-visible{outline:2px solid #b18c4d;outline-offset:2px;border-color:#b18c4d}
+.treatment-card:focus-within,.principle-card:focus-within{border-color:#b18c4d;box-shadow:0 12px 36px rgba(20,40,59,.07)}
+.site-section :target{scroll-margin-top:96px}
+@media(max-width:767px){.site-nav__inner{min-height:68px;gap:1rem}.site-nav__links{gap:.8rem}.site-nav__cta{min-height:44px;padding-inline:12px}.site-shell{width:min(100% - 2rem,76rem)}.question-grid{grid-template-columns:1fr}.site-cta__inner{align-items:flex-start;flex-direction:column}.treatment-card{min-height:0}}
+@media(prefers-reduced-motion:reduce){.site-nav__cta,.treatment-card,.button,.text-link{transition:none}.site-nav__cta:hover,.treatment-card:hover,.button:hover{transform:none}}
