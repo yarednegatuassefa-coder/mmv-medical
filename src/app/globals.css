@@ -331,3 +331,9 @@ a[aria-label^="AR "] { color: #526170 !important; }
 .site-nav .brand__name span { color: #76551f !important; }
 .public-home #approach [class*="text-[#687582]"],
 .public-home #approach p { color: #d7dde3 !important; }
+
+
+/* Final editorial contrast corrections verified against the public hero paper background. */
+.public-home .mmv-editorial-kicker { color: #536170 !important; }
+.public-home .mmv-editorial-kicker span,
+.public-home h1 span { color: #76551f !important; }
