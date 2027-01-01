@@ -1,7 +1,7 @@
 # MMV Medical Verification Baseline
 
-**Baseline date:** 2027-01-01  
-**Status:** Initial documentation baseline; timings and current pass rates are not measured.  
+**Baseline date:** 2027-01-01
+**Status:** Initial documentation baseline; timings and current pass rates are not measured.
 **Authority:** MMV AGENTS.md, CLAUDE.md, failures.md, consent/privacy rules and qualified clinical review remain controlling.
 
 Shared method: [Portfolio Agent Verification Loop](https://github.com/yarednegatuassefa-coder/home/blob/agent-verification-loop-2027/standards/agent-verification-loop.md), proposed in Home PR #73 and not yet merged.
