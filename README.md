@@ -1,24 +1,44 @@
 # MMV Medical
 
-MMV Medical is an international healthcare and medical-tourism information and patient-coordination project.
+**Dental tourism & patient coordination platform** — international patient intake, treatment journey coordination, and provider readiness, built with Next.js, TypeScript and Supabase.
 
-## Project governance
+🌐 **Live demo:** https://mmv-medical.vercel.app
 
-Read [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md), and [failures.md](failures.md) before patient-related work.
+MMV Medical helps international patients plan dental treatment abroad: structured intake, coordinator-managed communication, and evidence-gated provider readiness — with strict safety boundaries (no AI clinical decisions, no final prices without human/clinical review, no patient data exposed to external agents).
 
-The project follows the portfolio [Workflow Quality and Evaluation Standard](https://github.com/yarednegatuassefa-coder/home/blob/main/standards/workflow-quality.md). Its local [workflow governance and evaluation plan](docs/workflow-governance.md) defines the initial lead-intake, patient-coordination, communication, review and measurement requirements.
+## ✨ Features
 
+- Patient lead intake & coordination workflows
+- Provider & compliance readiness register with evidence gates (credentials, licensing, clinical governance, privacy)
+- Role-based dashboards for coordinators and operations
+- Supabase-backed data layer with Row Level Security
+- Portfolio-standard workflow governance & evaluation (see [docs/workflow-governance.md](docs/workflow-governance.md))
 
-## Provider and compliance readiness
+## 🧰 Tech stack
 
-- [Provider & Compliance Readiness Register](docs/provider-compliance-readiness.md) — evidence gates for provider credentials, facility licensing, clinical governance, claims approval, privacy, jurisdictional review and acquisition launch.
+Next.js · React · TypeScript · Tailwind CSS · Supabase (PostgreSQL, Auth, RLS) · Vercel
 
-## Safety
+## 🚀 Getting started
+
+```bash
+git clone https://github.com/yarednegatuassefa-coder/mmv-medical.git
+cd mmv-medical
+npm install
+cp .env.example .env.local   # add your Supabase keys
+npm run dev                  # http://localhost:3000
+```
+
+See [docs/SETUP.md](docs/SETUP.md) for full setup and validation steps.
+
+## 🔒 Safety & governance
 
 - No clinical decisions or diagnosis by AI.
 - No final treatment prices or plans without appropriate human/clinical review.
 - No patient-facing messages or CRM writes without the required approval gate.
-- Never expose patient identifiers, health details, medical records, passport data or private communications to external agents or telemetry.
-- Use synthetic fixtures for testing and evaluation.
+- Never expose patient identifiers or health details to external agents or telemetry — synthetic fixtures only for testing.
 
-This README is a navigation entry, not a statement that every workflow is implemented or production-ready.
+Read [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md) and the [governance notes](docs/governance.md) before patient-related work.
+
+## 📄 License
+
+MIT — see [LICENSE](LICENSE).
