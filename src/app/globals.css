@@ -311,3 +311,17 @@ body { font-family: var(--font-outfit), system-ui, sans-serif; font-weight: 400;
 .site-main [class~="text-[#77818a]"] { color: #536170 !important; }
 .site-footer .brand__name span { color: #c2a36c; }
 .site-footer__legal > p { color: #aeb8c1; }
+
+/* Public-page contrast overrides: these classes also occur outside .site-main. */
+.text-navy\/45,
+.text-navy\/50,
+.text-navy\/55,
+.text-navy\/60 { color: #526170 !important; }
+[class*="text-[#687582]"] { color: #4e5d6a !important; }
+[class*="text-[#9b783d]"] { color: #76551f !important; }
+[class*="text-[#77818a]"] { color: #536170 !important; }
+.brand__name span { color: #c2a36c !important; }
+.site-footer__legal > p { color: #aeb8c1 !important; }
+a[aria-label^="EN "],
+a[aria-label^="FR "],
+a[aria-label^="AR "] { color: #526170 !important; }
